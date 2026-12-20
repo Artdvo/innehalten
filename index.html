@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innehalten</title>
 <meta name="innehalten-version" content="2026-12-20.220142">
-<meta name="claude:search" content="Ein Gefühls-Check und Journal gegen Doomscrolling. Bevor man eine App öffnet, beantwortet man eine jedes Mal wechselnde Frage wie „Was wolltest du eigentlich?“, wählt, wie man sich fühlt, schreibt ein paar Sätze und bekommt einen Vorschlag, was man stattdessen tun kann. Wer trotzdem scrollen will, macht erst eine Atempause, die bei häufigem Durchklicken länger wird, und wählt dann ein Zeitlimit mit sanfter Erinnerung. Man markiert selbst, welche Apps guttun und welche Zeitfresser sind, sieht die geschätzte zurückgewonnene Zeit, bekommt einen Wochenrückblick und kann im Freunde-Modus ohne Druck sehen, ob Freunde ihr Tagesziel geschafft haben. Statt zu scrollen bietet ein Bereich „Entdecken“ jeden Tag eine kleine, begrenzte Auswahl aus kurzen Wissenstexten, Video-Tipps und Buchempfehlungen, passend zu den eigenen Interessen, zum Lesen, Merken und Vertiefen. Ein Abendmodus führt mit dunklen, warmen Farben durch ein kurzes Ritual: Tagesrückblick, Dankbarkeit, Gedanken ablegen und eine Atemübung. Die App merkt sich Hobbys und Interessen aus den Texten und gibt persönliche, motivierende Rückmeldungen. Ein Tagesziel, Serien über mehrere Tage und Erfolge zum Freischalten halten die Motivation hoch; Interessen und Erfolge liegen in einem Einstellungsmenü oben rechts. Schlichtes, augenschonendes Design in hellem Sand und Salbeigrün mit fröhlichen orangen Akzenten; Akzent-, Haupt- und Hintergrundfarbe lassen sich anpassen und ein eigenes Foto als Hintergrund wählen. In der Android-App öffnet sich Innehalten auf Wunsch automatisch, sobald man Instagram, TikTok oder YouTube startet, und gibt die App nur für die gewählte Zeit frei; wer heute schon eingetragen hat, sieht beim nächsten Mal nur eine Kurzkarte mit den eigenen Worten und dem Versuchszähler; eine Karte zeigt die echte Bildschirmzeit und wie oft man die Zeitfresser-Apps heute und in den letzten 7 Tagen geöffnet hat, mit achtsamem Vergleich; Updates kommen über GitHub. Ähnlich einer Achtsamkeits-, Schlaf- oder Stimmungstagebuch-App.">
+<meta name="claude:search" content="Ein Gefühls-Check und Journal gegen Doomscrolling. Bevor man eine App öffnet, beantwortet man eine jedes Mal wechselnde Frage wie „Was wolltest du eigentlich?“, wählt, wie man sich fühlt, schreibt ein paar Sätze und bekommt einen Vorschlag, was man stattdessen tun kann. Wer trotzdem scrollen will, macht erst eine Atempause, die bei häufigem Durchklicken länger wird, und wählt dann ein Zeitlimit mit sanfter Erinnerung. Man markiert selbst, welche Apps guttun und welche Zeitfresser sind, sieht die geschätzte zurückgewonnene Zeit, bekommt einen Wochenrückblick und kann im Freunde-Modus ohne Druck sehen, ob Freunde ihr Tagesziel geschafft haben. Statt zu scrollen bietet ein Bereich „Entdecken“ jeden Tag eine kleine, begrenzte Auswahl aus kurzen Wissenstexten, Video-Tipps und Buchempfehlungen, passend zu den eigenen Interessen, zum Lesen, Merken und Vertiefen. Zu Interessen wie Techno und Festivals gibt es eigene Themenwelten mit Wissen, Video- und Buchtipps, einem Quiz des Tages, einem kleinen Beatmaker zum Selberbauen und einem Vorfreude-Countdown mit Packliste. Ein Abendmodus führt mit dunklen, warmen Farben durch ein kurzes Ritual: Tagesrückblick, Dankbarkeit, Gedanken ablegen und eine Atemübung. Die App merkt sich Hobbys und Interessen aus den Texten und gibt persönliche, motivierende Rückmeldungen. Ein Tagesziel, Serien über mehrere Tage und Erfolge zum Freischalten halten die Motivation hoch; Interessen und Erfolge liegen in einem Einstellungsmenü oben rechts. Schlichtes, augenschonendes Design in hellem Sand und Salbeigrün mit fröhlichen orangen Akzenten; Akzent-, Haupt- und Hintergrundfarbe lassen sich anpassen und ein eigenes Foto als Hintergrund wählen. In der Android-App öffnet sich Innehalten auf Wunsch automatisch, sobald man Instagram, TikTok oder YouTube startet, und gibt die App nur für die gewählte Zeit frei; wer heute schon eingetragen hat, sieht beim nächsten Mal nur eine Kurzkarte mit den eigenen Worten und dem Versuchszähler; eine Karte zeigt die echte Bildschirmzeit und wie oft man die Zeitfresser-Apps heute und in den letzten 7 Tagen geöffnet hat, mit achtsamem Vergleich; Updates kommen über GitHub. Ähnlich einer Achtsamkeits-, Schlaf- oder Stimmungstagebuch-App.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
@@ -229,6 +229,35 @@ body.photo #bgimg{display:block}
 .save[aria-pressed=true]{background:var(--tint);border-color:var(--tint)}
 a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none}
 a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
+.world{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0 4px;background:var(--tint);display:grid;gap:10px}
+.world h3{margin:0;font-size:19px;font-weight:700;color:var(--ink)}
+#evd input:not([type=checkbox]){font:inherit;font-size:16px;color:var(--ink);background:var(--chip);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;width:100%}
+#evd h3{margin:10px 0 0}
+#evF{flex-wrap:nowrap}#evF input{flex:1}
+.quiz{background:var(--card);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.quiz p{margin:0}
+.qopts{display:grid;gap:6px}
+.qo{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;text-align:start}
+.qo.ok{border-color:var(--hero);background:var(--tint);font-weight:600}
+.qo.ok::after{content:" ✓"}
+.qo.no{opacity:.7;text-decoration:line-through}
+.wadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.btrack{display:grid;gap:4px;margin-bottom:10px}
+.bl{font-size:13px;color:var(--soft);font-weight:600}
+.bsteps{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+@media(min-width:620px){.bsteps{grid-template-columns:repeat(16,1fr);gap:4px}}
+.bs{aspect-ratio:1;min-height:30px;border-radius:8px;border:1px solid var(--line);background:var(--chip);padding:0}
+.bs.b4{border-color:var(--bar)}
+.bs.on{background:var(--acc);border-color:var(--acc)}
+.bs.now{outline:2px solid var(--hero);outline-offset:1px}
+.bmctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.bpm{display:grid;gap:2px;font-size:13px;color:var(--soft);flex:1;min-width:140px}
+.bpm input{width:100%;accent-color:var(--acc)}
+.evrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.evrow label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+.evl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.evl li{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#box-ev h3{margin:8px 0 0}
 .rdb{font-size:18px;line-height:1.65;margin:0}
 #rdAi{white-space:pre-wrap}
 .sheet{grid-template-columns:minmax(0,1fr)}
@@ -338,6 +367,7 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 <div class="streak"><div><div class="big" id="sNum">0</div><div class="hint" id="sLab">Tage in Folge mit Ziel</div></div><div class="week" id="week" aria-label="Letzte 7 Tage"></div></div>
 <p class="hint" id="sBest"></p>
 <div class="won"><div class="big" id="wonN">0 Min.</div><div class="hint">diese Woche zurückgewonnen, geschätzt</div></div>
+<button class="next" id="evB" type="button" hidden></button>
 <button class="next" id="revB" type="button" hidden></button>
 <button class="next" id="nextB" type="button"></button>
 </section>
@@ -379,6 +409,7 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 <section class="card" id="disc" aria-labelledby="h-disc">
 <h2 id="h-disc" tabindex="-1">Entdecken statt scrollen</h2>
 <p class="sub" id="dSub"></p>
+<div id="world"></div>
 <div class="chips" id="dfilt" role="radiogroup" aria-label="Was möchtest du sehen?">
 <input type="radio" name="df" id="df-today" value="today" checked><label for="df-today">Alles</label>
 <input type="radio" name="df" id="df-text" value="text"><label for="df-text">Lesen</label>
@@ -475,6 +506,8 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 <div id="rev" class="dlg" hidden><div class="scrim" id="revScrim"></div><div class="box card" role="dialog" aria-modal="true" aria-labelledby="revH"><div class="shead"><h2 id="revH">Dein Wochenrückblick</h2><button class="icon" id="revClose" type="button" aria-label="Wochenrückblick schließen">×</button></div><div id="revBody"></div><h3 id="revQ"></h3><textarea id="revT" placeholder="Ein paar Worte reichen." aria-labelledby="revQ"></textarea><div class="row"><button class="pri" id="revSave" type="button">Im Journal speichern</button></div></div></div>
 <div id="rd" class="dlg" hidden><div class="scrim" id="rdScrim"></div><div class="box card" role="dialog" aria-modal="true" aria-labelledby="rdH"><div class="shead"><span class="dk" id="rdK"></span><button class="icon" id="rdClose" type="button" aria-label="Text schließen">×</button></div><h2 id="rdH" style="margin-top:4px"></h2><p class="rdb" id="rdB"></p><div class="ai" id="rdAi" hidden aria-live="polite"></div><div class="row"><button class="pri" id="rdDone" type="button">Gelesen</button><button class="sec" id="rdMore" type="button">Erzähl mir mehr</button><a class="sec btn" id="rdW" href="https://de.wikipedia.org" target="_blank" rel="noopener">Mehr dazu auf Wikipedia</a></div></div></div>
 
+<div id="bm" class="dlg" hidden><div class="scrim" id="bmScrim"></div><div class="box card" role="dialog" aria-modal="true" aria-labelledby="bmH"><div class="shead"><span class="dk">Beatmaker</span><button class="icon" id="bmClose" type="button" aria-label="Beatmaker schließen">×</button></div><h2 id="bmH" style="margin-top:4px">Bau deinen eigenen Beat</h2><p class="sub">Tipp auf die Felder, um Töne an- und auszuschalten. Jede Reihe hat 16 Schritte, also einen Takt. Probier zuerst, was passiert, wenn du die Hi-Hat verschiebst.</p><div id="bmGrid"></div><div class="bmctl"><button class="pri" id="bmPlay" type="button" aria-pressed="false">Abspielen</button><label class="bpm"><span id="bmBpmV">128 BPM</span><input type="range" id="bmBpm" min="100" max="150" step="1" value="128" aria-label="Tempo in BPM"></label><select id="bmPre" aria-label="Vorlage laden"><option value="">Vorlage …</option><option value="klassik">Klassisch</option><option value="rollend">Rollend</option><option value="leer">Leer</option></select></div><p class="hint">Dein Beat wird auf dem Gerät gespeichert. Am besten mit Kopfhörern.</p></div></div>
+<div id="evd" class="dlg" hidden><div class="scrim" id="evScrim"></div><div class="box card" role="dialog" aria-modal="true" aria-labelledby="evH"><div class="shead"><span class="dk">Vorfreude</span><button class="icon" id="evClose" type="button" aria-label="Countdown schließen">×</button></div><h2 id="evH" style="margin-top:4px">Worauf freust du dich?</h2><p class="sub" id="evS"></p><div class="evrow"><label>Name<input id="evN" maxlength="40" placeholder="z. B. Fusion Festival"></label><label>Datum<input id="evD" type="date"></label></div><h3>Packliste</h3><ul id="evL" class="evl"></ul><button class="sec" id="evPack" type="button">Festival-Packliste einfügen</button><form id="evF" class="row" autocomplete="off"><input id="evT" maxlength="60" placeholder="Etwas hinzufügen" aria-label="Zur Packliste hinzufügen"><button class="sec" type="submit">Hinzufügen</button></form><div class="row"><button class="sec" id="evDel" type="button" hidden>Countdown löschen</button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <footer class="band"><div class="wrap">Prototyp. Ersetzt keine Therapie. Wenn es dir länger schlecht geht, sprich mit jemandem, dem du vertraust, oder ruf die Telefonseelsorge an: 0800 111 0 111 (kostenlos, rund um die Uhr).</div></footer>
 
@@ -565,6 +598,7 @@ const HOB=[
  [['geige','violine','cello'],'Geige spielen','Nimm dein Instrument und spiel 10 Minuten.'],
  [['instrument'],'Musik machen','Nimm dein Instrument und spiel 10 Minuten.'],
  [['singen','gesang','karaoke','chor'],'Singen','Sing laut ein Lied mit, das du liebst.'],
+ [['techno','rave','festival',' house','auflegen','djs','dj-set','elektronische musik','tresor','berghain','love parade'],'Techno & Festivals','Hör ein ganzes DJ-Set bewusst an, statt 20 Clips. Oder bau dir unter „Entdecken“ einen eigenen Beat.'],
  [['musik'],'Musik hören','Hör ein ganzes Album bewusst, mit geschlossenen Augen.'],
  [['zeichn','skizz'],'Zeichnen','Nimm Stift und Papier und zeichne, was vor dir liegt.'],
  [['malen','malerei','aquarell','leinwand'],'Malen','Hol die Farben raus und mal 10 Minuten drauflos.'],
@@ -910,7 +944,7 @@ function stats(){
  entries.forEach(e=>{if(e.outcome==='statt'){const k=dk(e.t);per[k]=(per[k]||0)+1}if(e.kind==='abend')ev.add(dk(e.t))});
  const metK=new Set(Object.keys(per).filter(k=>per[k]>=g)),streak=back(k=>metK.has(k));
  const ck=entries.filter(e=>!e.kind);
- return{g,per,metK,todayN:per[dk(Date.now())]||0,streak,best:Math.max(runs(metK),streak),ck:ck.length,statt:ck.filter(e=>e.outcome==='statt').length,goalDays:metK.size,texts:entries.filter(e=>e.text||e.grat||e.tom).length,eve:ev.size,eveStreak:Math.max(runs(ev),back(k=>ev.has(k))),likes:profile.interests.length,disc:(profile.read||[]).length}
+ return{g,per,metK,todayN:per[dk(Date.now())]||0,streak,best:Math.max(runs(metK),streak),ck:ck.length,statt:ck.filter(e=>e.outcome==='statt').length,goalDays:metK.size,texts:entries.filter(e=>e.text||e.grat||e.tom).length,eve:ev.size,eveStreak:Math.max(runs(ev),back(k=>ev.has(k))),likes:profile.interests.length,disc:(profile.read||[]).length,beats:profile.beats||0}
 }
 const BADGES=[
  ['first','1','Erster Schritt','Den ersten Check-in gemacht',x=>[x.ck,1]],
@@ -926,7 +960,8 @@ const BADGES=[
  ['eve7','7','Abendmensch','7 Abende in Folge mit Ritual',x=>[x.eveStreak,7]],
  ['likes5','5','Kennt sich selbst','5 Dinge gespeichert, die dir guttun',x=>[x.likes,5]],
  ['disc5','5','Neugierig','5 Dinge entdeckt statt gescrollt',x=>[x.disc,5]],
- ['disc20','20','Wissenssammler','20 Dinge entdeckt statt gescrollt',x=>[x.disc,20]]
+ ['disc20','20','Wissenssammler','20 Dinge entdeckt statt gescrollt',x=>[x.disc,20]],
+ ['beat','♪','Beatbastler','Einen eigenen Beat gebaut und angehört',x=>[x.beats,1]]
 ];
 const medal=s=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 1h7l3 13h-7z" fill="var(--bar)"/><path d="M28 1h-7l-3 13h7z" fill="var(--hero)"/><circle cx="20" cy="26" r="12.5" fill="var(--acc)"/><circle cx="20" cy="26" r="9" fill="none" stroke="var(--accink)" stroke-width="1.4" opacity=".55"/><text x="20" y="30" text-anchor="middle" font-size="${s.length>1?10:12}" font-weight="800" font-family="Manrope,sans-serif" fill="var(--accink)">${s}</text></svg>`;
 let fresh=[];const tq=[];
@@ -945,6 +980,7 @@ function renderProgress(){
  const open=BADGES.map(b=>{const [v,t]=b[4](x);return{b,v:Math.min(v,t),t,r:v/t}}).filter(o=>o.r<1).sort((p,q)=>q.r-p.r)[0];
  $('nextB').innerHTML=open?`${medal(open.b[1])}<span><small>Nächster Erfolg · ${got.length} von ${BADGES.length} geschafft</small>${open.b[2]}: ${open.b[3]}<span class="nb"><i style="width:${open.r*100}%"></i></span></span><span class="chev" aria-hidden="true">›</span>`:`${medal('✓')}<span><small>Erfolge</small>Alle ${BADGES.length} Erfolge geschafft!</span><span class="chev" aria-hidden="true">›</span>`;
  $('nextB').setAttribute('aria-label',open?`Nächster Erfolg: ${open.b[2]}, ${open.v} von ${open.t}. Alle Erfolge ansehen`:'Alle Erfolge ansehen');
+ renderEvB();
  $('wonN').textContent=hm(wonMin(Date.now()-7*864e5,Date.now()));
  const due=revDue();$('revB').hidden=!due;if(due)$('revB').innerHTML=`<span style="font-size:22px" aria-hidden="true">✦</span><span><small>Neu</small>Dein Wochenrückblick ist da</span><span class="chev" aria-hidden="true">›</span>`;
  if(settled)frSync();
@@ -1050,7 +1086,7 @@ $('fbox').addEventListener('submit',async e=>{e.preventDefault();const c=$('fcod
  profile.friends=[...new Set([...(profile.friends||[]),c])];await put(profile);renderFr();frSync()});
 
 /* Entdecken: eine kleine Tagesauswahl statt endlosem Feed */
-const DT={psych:'Kopf & Gefühle',natur:'Natur',tiere:'Tiere',musik:'Musik',sport:'Sport & Bewegung',kunst:'Kunst & Kreativität',kochen:'Kochen',weltall:'Weltall',geschichte:'Geschichte',technik:'Technik',lernen:'Wissen',roman:'Geschichten'};
+const DT={psych:'Kopf & Gefühle',natur:'Natur',tiere:'Tiere',musik:'Musik',sport:'Sport & Bewegung',kunst:'Kunst & Kreativität',kochen:'Kochen',weltall:'Weltall',geschichte:'Geschichte',technik:'Technik',lernen:'Wissen',roman:'Geschichten',techno:'Techno & Festivals'};
 const DX=[
  ['t1','text','psych','Warum Langeweile dir guttut','Was dein Gehirn macht, wenn du nichts tust.','Wenn du nichts tust, schaltet dein Gehirn nicht ab. Gerade dann wird ein Netzwerk aus Hirnregionen aktiv, das sogenannte Ruhezustandsnetzwerk. Es verknüpft Erinnerungen, spielt Pläne durch und sortiert Erlebtes. Viele gute Ideen entstehen genau in solchen Momenten: unter der Dusche, beim Spazierengehen oder beim Aus-dem-Fenster-Schauen. Wer jede Lücke mit dem Handy füllt, nimmt dem Kopf diese Zeit.','Ruhezustandsnetzwerk'],
  ['t2','text','psych','Warum Feeds so schwer loszulassen sind','Ein altes Lernprinzip steckt dahinter.','Der Psychologe B. F. Skinner fand heraus: Tiere drücken einen Hebel besonders oft, wenn die Belohnung unvorhersehbar kommt, mal ja, mal nein. Feeds funktionieren ähnlich. Du weißt nie, ob das nächste Video langweilig oder großartig ist, also wischst du weiter. Das ist keine Charakterschwäche, sondern ein sehr altes Lernprinzip. Es zu kennen, macht es schon ein bisschen schwächer.','Operante Konditionierung'],
@@ -1099,10 +1135,26 @@ const DX=[
  ['b13','buch','kochen','Salz. Fett. Säure. Hitze.','Samin Nosrat','Kochen verstehen statt Rezepte auswendig lernen.'],
  ['b14','buch','musik','Der einarmige Pianist','Oliver Sacks','Geschichten darüber, was Musik mit unserem Gehirn macht.'],
  ['b15','buch','kunst','Garantiert zeichnen lernen','Betty Edwards','Ein Klassiker, der zeigt, dass Zeichnen vor allem Hinschauen ist.'],
+ ['tt1','text','techno','Techno kommt aus Detroit','Die Wurzeln liegen nicht in Berlin.','Mitte der 1980er Jahre experimentierten drei Freunde aus Belleville bei Detroit, Juan Atkins, Derrick May und Kevin Saunderson, mit Drumcomputern und Synthesizern. Sie mischten Funk mit dem kühlen Sound von Kraftwerk aus Düsseldorf. Daraus wurde Detroit Techno. Erst später kam der Sound nach Europa und wurde dort riesig.','Detroit Techno'],
+ ['tt2','text','techno','Warum Berlin zur Techno-Hauptstadt wurde','Der Mauerfall hat viel damit zu tun.','Nach dem Mauerfall 1989 standen in Ost-Berlin viele Gebäude leer: Keller, Fabriken, Kraftwerke. Junge Leute aus Ost und West feierten dort zusammen. 1991 öffnete der Club Tresor im alten Tresorraum eines Kaufhauses. Die Love Parade wuchs von etwa 150 Leuten im Jahr 1989 auf über eine Million Ende der 1990er.','Tresor (Club)'],
+ ['tt3','text','techno','Was BPM bedeuten','Wie schnell ist eigentlich ein Techno-Track?','BPM heißt Beats per Minute, also Schläge pro Minute. House liegt meistens bei etwa 120 bis 130 BPM, Techno oft bei 125 bis 150. Dein Herz schlägt in Ruhe etwa 60- bis 80-mal pro Minute, also ungefähr halb so schnell. DJs passen die BPM von zwei Tracks aneinander an, damit der Übergang nicht holpert.','Beats per minute'],
+ ['tt4','text','techno','Ein Flop wird zur Legende','Die Geschichte der Roland TB-303.','Die TB-303 kam Anfang der 1980er auf den Markt. Sie sollte Gitarristen eine Bassbegleitung liefern, klang aber kaum nach echtem Bass und verkaufte sich schlecht. Gebraucht war sie bald sehr billig. In Chicago drehten junge Musiker an ihren Reglern und entdeckten einen quietschenden, blubbernden Klang. Daraus entstand Acid House.','Roland TB-303'],
+ ['tt5','text','techno','Bumm, bumm, bumm, bumm','Das Geheimnis des Four-to-the-floor.','Bei Techno und House kommt die Bassdrum meistens auf jeden der vier Schläge eines Takts. Das nennt man Four-to-the-floor. Der Rhythmus kommt ursprünglich aus der Disco-Musik der 1970er. Er ist so gleichmäßig, dass man fast automatisch mitwippt, und er gibt DJs ein festes Raster, an dem sie Tracks ineinander mischen.','Four on the floor'],
+ ['tt6','text','techno','Gehörschutz macht die Musik nicht schlechter','Warum Profis ihn tragen.','Vor großen Boxen ist es oft deutlich lauter als 100 Dezibel. Schon ab etwa 85 Dezibel kann längeres Hören den feinen Haarzellen im Ohr schaden, und die wachsen nicht nach. Pfeifen im Ohr nach einer Party ist ein Warnsignal. Gehörschutz mit Filter dämpft alle Töne etwa gleich stark. Die Musik klingt dadurch eher klarer, nicht dumpfer.','Gehörschutz'],
+ ['tt7','text','techno','Warum dein Körper zum Beat will','Rhythmus steckt tief in uns.','Wenn wir einen gleichmäßigen Beat hören, stellt sich das Gehirn darauf ein und sagt den nächsten Schlag voraus. Deshalb wippen wir oft mit, ohne es zu merken. Eine Studie hat gezeigt, dass sich sogar Babys mehr zu Musik mit Rhythmus bewegen als zu gesprochener Sprache. Tanzen ist also keine erlernte Laune, sondern etwas sehr Altes.','Groove (Musik)'],
+ ['tt8','text','techno','Ein DJ-Set erzählt eine Geschichte','Warum ein ganzes Set mehr gibt als 20 Clips.','Ein gutes DJ-Set ist mehr als eine Liste von Tracks. DJs bauen Spannung auf, lassen sie fallen und steigern sie wieder, oft über Stunden. Ein kurzer Clip zeigt nur den Höhepunkt. Wer ein Set bewusst und am Stück hört, erlebt den ganzen Bogen. Probier es mal mit Kopfhörern und ohne nebenbei aufs Handy zu schauen.','Discjockey'],
+ ['tt9','text','techno','Festival-Tipps, die oft vergessen werden','Kleine Dinge, große Wirkung.','Auf Festivals ist das Handynetz oft überlastet. Macht deshalb vorher einen festen Treffpunkt aus, falls ihr euch verliert. Trink zwischendurch Wasser, auch wenn du keinen Durst spürst, vor allem bei Hitze und beim Tanzen. Eine Powerbank, Gehörschutz und ein Regenponcho passen in jede Tasche und retten oft den Tag.','Musikfestival'],
+ ['tv1','video','techno','Techno in Berlin nach dem Mauerfall','Eine Doku über die wilden Anfänge.','','Techno Berlin Mauerfall Doku'],
+ ['tv2','video','techno','Wie die TB-303 den Acid-Sound erfand','Die Geschichte und der Klang der kleinen Silberkiste.','','Roland TB-303 Acid Geschichte erklärt'],
+ ['tv3','video','techno','Beatmatching für Anfänger','Wie DJs zwei Tracks im Takt halten.','','Beatmatching lernen Anfänger deutsch'],
+ ['tv4','video','techno','Deinen ersten Techno-Track bauen','Ein Einsteiger-Tutorial, Schritt für Schritt.','','ersten Techno Track produzieren Anfänger Tutorial'],
+ ['tb1','buch','techno','Der Klang der Familie','Felix Denk und Sven von Thülen','Berlin, Techno und die Wende, erzählt von den Leuten, die dabei waren. Liest sich wie eine lange Nacht im Club.'],
+ ['tb2','buch','techno','Energy Flash','Simon Reynolds','Die große Geschichte von Rave und elektronischer Tanzmusik, von Detroit bis zu den Festivals.'],
+ ['tb3','buch','techno','Last Night a DJ Saved My Life','Bill Brewster und Frank Broughton','Wie DJs vom Plattenaufleger zu Stars wurden. Voller Anekdoten.'],
  ['b16','buch','tiere','Das Seelenleben der Tiere','Peter Wohlleben','Was Tiere fühlen und wie viel wir mit ihnen gemeinsam haben.']
 ].map(([id,k,tag,t,s,b,q])=>k==='buch'?{id,k,tag,t,a:s,s:b}:{id,k,tag,t,s,b,q});
 const DM=Object.fromEntries(DX.map(d=>[d.id,d]));
-const TAGMAP=[[/musik|gitarre|klavier|singen|schlagzeug|ukulele|geige/,'musik'],[/sport|fußball|basketball|tennis|laufen|radfahr|schwimm|skaten|tanzen|klettern|kampfsport|volleyball|handball|yoga/,'sport'],[/zeichn|malen|fotograf|basteln|handarbeit|theater/,'kunst'],[/kochen|backen/,'kochen'],[/hund|katze|reiten/,'tiere'],[/natur|garten|wandern|spazier|angeln/,'natur'],[/program|zocken/,'technik'],[/lesen|schreiben/,'roman'],[/sprachen/,'lernen'],[/meditier/,'psych']];
+const TAGMAP=[[/techno|festival/,'techno'],[/musik|gitarre|klavier|singen|schlagzeug|ukulele|geige/,'musik'],[/sport|fußball|basketball|tennis|laufen|radfahr|schwimm|skaten|tanzen|klettern|kampfsport|volleyball|handball|yoga/,'sport'],[/zeichn|malen|fotograf|basteln|handarbeit|theater/,'kunst'],[/kochen|backen/,'kochen'],[/hund|katze|reiten/,'tiere'],[/natur|garten|wandern|spazier|angeln/,'natur'],[/program|zocken/,'technik'],[/lesen|schreiben/,'roman'],[/sprachen/,'lernen'],[/meditier/,'psych']];
 const myTags=()=>{const s=new Set();topI().forEach(n=>{const l=n.toLowerCase();TAGMAP.forEach(([r,t])=>{if(r.test(l))s.add(t)})});return s};
 const DK='innehalten.disc.v1';let DS={};try{DS=JSON.parse(localStorage.getItem(DK)||'{}')||{}}catch(e){}
 const saveD=()=>{try{localStorage.setItem(DK,JSON.stringify(DS))}catch(e){}};
@@ -1120,7 +1172,7 @@ function dCard(d){const read=(profile.read||[]).includes(d.id),saved=(profile.sa
  const kind=d.k==='text'?'Lesen · 1 Minute':d.k==='video'?'Video · öffnet YouTube':'Buch';
  const act=d.k==='text'?`<button class="pri" type="button" data-open="${d.id}">${read?'Nochmal lesen':'Lesen'}</button>`:d.k==='video'?`<a class="pri btn" href="${ytUrl(d.q)}" target="_blank" rel="noopener" data-vid="${d.id}">Video suchen</a>`:`<button class="pri" type="button" data-book="${d.id}">${read?'Gelesen ✓':'Hab ich gelesen'}</button>`;
  return`<article class="dc${read?' done':''}"><span class="dk">${kind}</span><h3>${esc(d.t)}</h3>${d.a?`<p class="dau">${esc(d.a)}</p>`:''}<p>${esc(d.s)}</p><span class="hint">${esc(DT[d.tag]||'')}${read&&d.k!=='buch'?' · schon entdeckt':''}</span>${d.k==='video'?'<span class="hint">Tipp: nur dieses eine Video, dann zurückkommen.</span>':''}<div class="row">${act}<button class="sec save" type="button" data-save="${d.id}" aria-pressed="${saved}">${saved?'Gemerkt':'Merken'}</button></div></article>`}
-function renderDisc(){const ids=todayPicks();
+function renderDisc(){const ids=todayPicks();renderWorld();
  const sh=dFilter==='saved'?(profile.saved||[]).map(i=>DM[i]).filter(Boolean):ids.slice(0,DS.n||3).map(i=>DM[i]).filter(d=>dFilter==='today'||d.k===dFilter);
  $('dlist').innerHTML=sh.length?sh.map(dCard).join(''):`<p class="hint">${dFilter==='saved'?'Noch nichts gemerkt. Tippe bei etwas Spannendem auf „Merken“.':'Heute ist hier nichts dabei. Schau bei „Alles“.'}</p>`;
  const more=dFilter!=='saved'&&(DS.n||3)<MAXD;$('dmore').hidden=!more;
@@ -1143,6 +1195,75 @@ $('rdDone').addEventListener('click',async()=>{const id=rdId;closeRd();await mar
 $('rdMore').addEventListener('click',async()=>{const d=DM[rdId];if(!d)return;$('rdMore').disabled=true;$('rdAi').hidden=false;$('rdAi').textContent='Einen Moment …';
  const r=await ask(`Du bist der Wissensbegleiter in „Innehalten“, einer App, die Menschen hilft, weniger zu scrollen. Jemand hat gerade diesen kurzen Text gelesen und möchte mehr wissen:\nTitel: ${d.t}\nText: ${d.b}\nErzähl in 4 bis 6 kurzen Sätzen auf Deutsch in Du-Form etwas Überraschendes, das darüber hinausgeht. Nur gut gesicherte Fakten. Wenn etwas noch erforscht wird, sag das. Keine Emojis. Antworte nur mit JSON {"text":"..."}.`);
  if(r&&r.text){$('rdAi').textContent=String(r.text).slice(0,1200)}else{$('rdAi').textContent='Gerade keine Antwort von Claude. Über „Mehr dazu auf Wikipedia“ findest du mehr.';$('rdMore').hidden=true}});
+/* Themenwelten: Interessen bekommen eigene Inhalte, Quiz und Werkzeuge */
+const WORLDS={techno:{n:'Techno & Festivals',i:'Techno & Festivals',quiz:[
+ ['In welcher Stadt ist Techno entstanden?',['Berlin','Detroit','London'],1,'Techno entstand Mitte der 1980er in Detroit. Berlin wurde erst nach dem Mauerfall zur Techno-Hauptstadt.'],
+ ['Wofür steht BPM?',['Beats per Minute','Bass pro Mix','Boxen pro Meter'],0,'BPM heißt Schläge pro Minute. So misst man, wie schnell ein Track ist.'],
+ ['Welches Gerät hat den Acid-Sound geprägt?',['Roland TB-303','E-Gitarre','Game Boy'],0,'Die TB-303 war eigentlich als Bassbegleitung gedacht und floppte. Ihr quietschender Klang wurde später zum Acid-Sound.'],
+ ['Wie schnell ist Techno meistens?',['60 bis 80 BPM','120 bis 150 BPM','200 bis 250 BPM'],1,'Die meisten Techno-Tracks liegen zwischen etwa 120 und 150 BPM. Dein Ruhepuls liegt bei etwa der Hälfte.'],
+ ['Was bedeutet „Four-to-the-floor“?',['Die Bassdrum kommt auf jeden Schlag','Vier DJs legen gleichzeitig auf','Der Club hat vier Etagen'],0,'Bumm, bumm, bumm, bumm: Die Bassdrum auf allen vier Zählzeiten ist das Herz von Techno und House.'],
+ ['Welcher Berliner Club öffnete 1991 in einem alten Tresorraum?',['Tresor','Berghain','SO36'],0,'Der Tresor öffnete 1991 im Keller eines ehemaligen Kaufhauses, zwischen alten Schließfächern.'],
+ ['Warum lohnt sich Gehörschutz mit Filter?',['Er dämpft gleichmäßig, die Musik bleibt klar','Er macht die Musik lauter','Er blockt nur den Bass'],0,'Filter-Gehörschutz senkt alle Töne etwa gleich stark. Die Musik klingt dadurch eher klarer, und deine Ohren halten länger durch.'],
+ ['Wann fand die erste Love Parade in Berlin statt?',['1989','1999','2009'],0,'Die erste Love Parade war im Juli 1989, ein paar Monate vor dem Mauerfall, mit etwa 150 Leuten.']
+]}};
+const worldsOn=()=>{const t=myTags();return Object.keys(WORLDS).filter(k=>t.has(k))};
+function quizToday(k){const w=WORLDS[k],r=seeded(dk(Date.now())+k);return w.quiz[Math.floor(r()*w.quiz.length)]}
+function renderWorld(){const el=$('world');if(!el)return;const on=worldsOn();
+ if(!on.length){el.innerHTML=`<div class="wadd"><span class="hint">Themenwelt dazunehmen:</span>${Object.entries(WORLDS).map(([k,w])=>`<button class="sec sm" type="button" data-wadd="${k}">+ ${esc(w.n)}</button>`).join('')}</div>`;return}
+ el.innerHTML=on.map(k=>{const w=WORLDS[k],[q,o,c,ex]=quizToday(k),qs=DS.quiz?.[k],ans=qs&&qs.day===dk(Date.now())?qs.a:null;
+  const ev=profile.ev;
+  return`<div class="world"><span class="dk">Deine Themenwelt</span><h3>${esc(w.n)}</h3>
+  <div class="quiz"><b>Quiz des Tages</b><p>${esc(q)}</p><div class="qopts">${o.map((t,i)=>`<button type="button" class="qo${ans===null?'':i===c?' ok':i===ans?' no':''}" data-q="${k}" data-a="${i}"${ans===null?'':' disabled'}>${esc(t)}</button>`).join('')}</div>${ans===null?'':`<p class="hint" role="status">${ans===c?'Richtig! ':'Knapp daneben. '}${esc(ex)}</p>`}</div>
+  <div class="row"><button class="pri" type="button" id="beatGo">Eigenen Beat bauen</button><button class="sec" type="button" id="evGo">${ev?'Festival-Countdown':'Festival-Countdown starten'}</button></div></div>`}).join('')}
+$('world').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.wadd){const w=WORLDS[b.dataset.wadd];profile.removed=profile.removed.filter(x=>x!==w.i.toLowerCase());addInterests([w.i],'selbst');await put(profile);DS.day='';renderLikes();renderDisc();toast(`Themenwelt ${w.n} ist jetzt dabei.`)}
+ else if(b.dataset.q){const k=b.dataset.q;DS.quiz||={};DS.quiz[k]={day:dk(Date.now()),a:+b.dataset.a};saveD();renderWorld()}
+ else if(b.id==='beatGo')openBeat();
+ else if(b.id==='evGo')openEv()});
+
+/* Mini-Beatmaker: 16 Schritte, vier Spuren, alles im Gerät */
+const BT=[['kick','Bassdrum'],['clap','Clap'],['hat','Hi-Hat'],['bass','Bass']];
+const BPRE={klassik:{kick:[0,4,8,12],clap:[4,12],hat:[2,6,10,14],bass:[3,7,11,15]},rollend:{kick:[0,4,8,12],clap:[12],hat:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],bass:[2,3,6,10,11,14]},leer:{kick:[],clap:[],hat:[],bass:[]}};
+let bpat=null,bbpm=128,actx=null,bplay=false,bstep=0,bnext=0,btimer=null,bnoise=null,bFrom=null,bStart=0;
+function bLoad(){const s=profile.beat;bpat={};for(const [k] of BT){const a=Array(16).fill(false);(s?.p?.[k]||BPRE.klassik[k]).forEach(i=>{if(i>=0&&i<16)a[i]=true});bpat[k]=a}bbpm=s?.bpm||128}
+function bSave(){profile.beat={bpm:bbpm,p:Object.fromEntries(BT.map(([k])=>[k,bpat[k].map((v,i)=>v?i:-1).filter(i=>i>=0)]))};put(profile)}
+function renderBeat(){$('bmGrid').innerHTML=BT.map(([k,l])=>`<div class="btrack"><span class="bl">${l}</span><div class="bsteps">${bpat[k].map((on,i)=>`<button type="button" class="bs${on?' on':''}${i%4===0?' b4':''}" data-k="${k}" data-i="${i}" aria-pressed="${on}" aria-label="${l}, Schritt ${i+1}"></button>`).join('')}</div></div>`).join('');$('bmBpm').value=bbpm;$('bmBpmV').textContent=bbpm+' BPM'}
+function bCtx(){if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;actx=new C();const n=actx.createBuffer(1,actx.sampleRate,actx.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;bnoise=n}if(actx.state==='suspended')actx.resume();return actx}
+function bHit(k,t){const c=actx,out=c.destination;
+ if(k==='kick'){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.12);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g).connect(out);o.start(t);o.stop(t+.42)}
+ else if(k==='clap'||k==='hat'){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=bnoise;if(k==='clap'){f.type='bandpass';f.frequency.value=1500;f.Q.value=.8;g.gain.setValueAtTime(.0001,t);[0,.012,.024].forEach(x=>{g.gain.setValueAtTime(.7,t+x);g.gain.exponentialRampToValueAtTime(.15,t+x+.01)});g.gain.exponentialRampToValueAtTime(.001,t+.2)}else{f.type='highpass';f.frequency.value=7500;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.05)}s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+.25)}
+ else{const o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=55;f.type='lowpass';f.Q.value=12;f.frequency.setValueAtTime(1800,t);f.frequency.exponentialRampToValueAtTime(200,t+.18);g.gain.setValueAtTime(.32,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(f).connect(g).connect(out);o.start(t);o.stop(t+.24)}}
+function bTick(){const sp=60/bbpm/4;while(bnext<actx.currentTime+.1){const s=bstep,t=bnext;for(const [k] of BT)if(bpat[k][s])bHit(k,t);setTimeout(()=>{if(!bplay)return;document.querySelectorAll('#bmGrid .bs.now').forEach(x=>x.classList.remove('now'));document.querySelectorAll(`#bmGrid .bs[data-i="${s}"]`).forEach(x=>x.classList.add('now'))},Math.max(0,(t-actx.currentTime)*1000));bnext+=sp;bstep=(bstep+1)%16}}
+function bToggle(){if(bplay){bStop();return}if(!bCtx()){toast('Dein Gerät kann hier leider keinen Ton abspielen.');return}bplay=true;bstep=0;bnext=actx.currentTime+.05;bStart=Date.now();btimer=setInterval(bTick,25);bTick();$('bmPlay').textContent='Stopp';$('bmPlay').setAttribute('aria-pressed','true')}
+function bStop(){if(bplay&&Date.now()-bStart>20000&&!profile.beats){profile.beats=1;put(profile);renderProgress();toast('Dein erster eigener Beat. Stark!')}else if(bplay&&Date.now()-bStart>20000){profile.beats=(profile.beats||0)+1;put(profile)}bplay=false;clearInterval(btimer);btimer=null;document.querySelectorAll('#bmGrid .bs.now').forEach(x=>x.classList.remove('now'));$('bmPlay').textContent='Abspielen';$('bmPlay').setAttribute('aria-pressed','false')}
+function openBeat(){bFrom=document.activeElement;bLoad();renderBeat();$('bm').hidden=false;document.body.style.overflow='hidden';$('bmPlay').focus()}
+function closeBeat(){if($('bm').hidden)return;bStop();$('bm').hidden=true;document.body.style.overflow='';bFrom?.focus?.()}
+$('bmGrid').addEventListener('click',e=>{const b=e.target.closest('.bs');if(!b)return;const k=b.dataset.k,i=+b.dataset.i;bpat[k][i]=!bpat[k][i];b.classList.toggle('on',bpat[k][i]);b.setAttribute('aria-pressed',bpat[k][i]);if(bpat[k][i]&&bCtx()&&!bplay)bHit(k,actx.currentTime+.01);bSave()});
+$('bmBpm').addEventListener('input',e=>{bbpm=+e.target.value;$('bmBpmV').textContent=bbpm+' BPM';bSave()});
+$('bmPlay').addEventListener('click',bToggle);
+$('bmPre').addEventListener('change',e=>{const p=BPRE[e.target.value];if(!p)return;for(const [k] of BT){bpat[k]=Array(16).fill(false);p[k].forEach(i=>bpat[k][i]=true)}renderBeat();bSave();e.target.value=''});
+$('bmClose').addEventListener('click',closeBeat);$('bmScrim').addEventListener('click',closeBeat);
+
+/* Vorfreude: Countdown mit Packliste */
+const PACK=['Gehörschutz','Powerbank und Ladekabel','Ticket und Ausweis','Bargeld und Karte','Wasserflasche','Sonnencreme und Kappe','Regenponcho','Zelt und Schlafsack','Taschenlampe','Bequeme Schuhe','Treffpunkt mit Freunden ausmachen','Kleines Erste-Hilfe-Set'];
+let eFrom=null;
+const evDays=ev=>{const [y,m,d]=String(ev.d||'').split('-').map(Number);if(!y)return null;const a=new Date(y,m-1,d),n=new Date();n.setHours(0,0,0,0);return Math.round((a-n)/864e5)};
+function evLine(ev){const n=evDays(ev),nm=ev.n||'deinem Event';if(n===null)return`Wann ist ${nm}? Tipp hier, um das Datum einzutragen.`;if(n>1)return`Noch ${n} Tage bis ${nm}`;if(n===1)return`Morgen ist ${nm}!`;if(n===0)return`Heute ist ${nm}. Viel Spaß!`;return`Wie war ${nm}?`}
+function renderEvB(){const ev=profile.ev,b=$('evB');if(!ev||(evDays(ev)!==null&&evDays(ev)<-3)){b.hidden=true;return}b.hidden=false;const l=ev.list||[],ok=l.filter(x=>x.ok).length;
+ b.innerHTML=`<span style="font-size:22px" aria-hidden="true">◷</span><span><small>Vorfreude${l.length?` · ${ok} von ${l.length} gepackt`:''}</small>${esc(evLine(ev))}</span><span class="chev" aria-hidden="true">›</span>`}
+function renderEv(){const ev=profile.ev||{};$('evN').value=ev.n||'';$('evD').value=ev.d||'';const l=ev.list||[];
+ $('evL').innerHTML=l.length?l.map((x,i)=>`<li><label class="tog"><input type="checkbox" data-i="${i}"${x.ok?' checked':''}>${esc(x.t)}</label><button class="del" type="button" data-rm="${i}" aria-label="${esc(x.t)} entfernen">×</button></li>`).join(''):'<li class="hint">Noch nichts auf der Liste.</li>';
+ $('evPack').hidden=l.length>0;$('evDel').hidden=!profile.ev;const n=profile.ev?evDays(profile.ev):null;$('evS').textContent=profile.ev?evLine(profile.ev):'Trag ein, worauf du dich freust. Die App zeigt dir in „Heute“, wie lange es noch dauert.'}
+function evSave(){profile.ev={...(profile.ev||{list:[]}),n:$('evN').value.trim().slice(0,40),d:$('evD').value};put(profile);renderEv();renderEvB();renderWorld()}
+function openEv(){eFrom=document.activeElement;renderEv();$('evd').hidden=false;document.body.style.overflow='hidden';$('evN').focus()}
+function closeEv(){if($('evd').hidden)return;$('evd').hidden=true;document.body.style.overflow='';eFrom?.focus?.()}
+$('evN').addEventListener('change',evSave);$('evD').addEventListener('change',evSave);
+$('evL').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null||!profile.ev)return;profile.ev.list[+i].ok=e.target.checked;put(profile);renderEvB();const l=profile.ev.list;if(l.length&&l.every(x=>x.ok))toast('Alles gepackt. Die Vorfreude kann kommen!')});
+$('evL').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b||!profile.ev)return;profile.ev.list.splice(+b.dataset.rm,1);put(profile);renderEv();renderEvB()});
+$('evF').addEventListener('submit',e=>{e.preventDefault();const v=$('evT').value.trim();if(!v)return;evSave();profile.ev.list.push({t:v.slice(0,60),ok:false});$('evT').value='';put(profile);renderEv();renderEvB();$('evT').focus()});
+$('evPack').addEventListener('click',()=>{evSave();profile.ev.list=PACK.map(t=>({t,ok:false}));put(profile);renderEv();renderEvB()});
+$('evDel').addEventListener('click',()=>{profile.ev=null;put(profile);renderEv();renderEvB();renderWorld();closeEv();toast('Countdown entfernt.')});
+$('evB').addEventListener('click',openEv);$('evClose').addEventListener('click',closeEv);$('evScrim').addEventListener('click',closeEv);
 $('discGo').addEventListener('click',async()=>{if(cur){cur.alt='Etwas Neues entdecken statt scrollen';finish.stay=true;await finish('statt')}dFilter='today';const f=$('df-today');if(f)f.checked=true;renderDisc();$('disc').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('h-disc').focus()});
 
 /* Einstellungsmenü */
@@ -1155,7 +1276,7 @@ $('nextB').addEventListener('click',()=>openMenu('bad'));
 $('mclose').addEventListener('click',closeMenu);$('scrim').addEventListener('click',closeMenu);
 $('tbLikes').addEventListener('click',()=>tab('likes'));$('tbBad').addEventListener('click',()=>tab('bad'));$('tbLook').addEventListener('click',()=>tab('look'));
 $('tbApps').addEventListener('click',()=>tab('apps'));$('tbFr').addEventListener('click',()=>tab('fr'));
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pop').hidden)closePop();else if(!$('rd').hidden)closeRd();else if(!$('rev').hidden)closeRev(false);else closeMenu()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pop').hidden)closePop();else if(!$('rd').hidden)closeRd();else if(!$('bm').hidden)closeBeat();else if(!$('evd').hidden)closeEv();else if(!$('rev').hidden)closeRev(false);else closeMenu()}});
 sessTick();
 
 function setSt(s){$('st').textContent=s}
