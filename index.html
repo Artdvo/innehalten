@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innehalten</title>
-<meta name="innehalten-version" content="2026-12-20.213345">
-<meta name="claude:search" content="Ein Gefühls-Check und Journal gegen Doomscrolling. Bevor man eine App öffnet, beantwortet man eine jedes Mal wechselnde Frage wie „Was wolltest du eigentlich?“, wählt, wie man sich fühlt, schreibt ein paar Sätze und bekommt einen Vorschlag, was man stattdessen tun kann. Wer trotzdem scrollen will, macht erst eine Atempause, die bei häufigem Durchklicken länger wird, und wählt dann ein Zeitlimit mit sanfter Erinnerung. Man markiert selbst, welche Apps guttun und welche Zeitfresser sind, sieht die geschätzte zurückgewonnene Zeit, bekommt einen Wochenrückblick und kann im Freunde-Modus ohne Druck sehen, ob Freunde ihr Tagesziel geschafft haben. Statt zu scrollen bietet ein Bereich „Entdecken“ jeden Tag eine kleine, begrenzte Auswahl aus kurzen Wissenstexten, Video-Tipps und Buchempfehlungen, passend zu den eigenen Interessen, zum Lesen, Merken und Vertiefen. Ein Abendmodus führt mit dunklen, warmen Farben durch ein kurzes Ritual: Tagesrückblick, Dankbarkeit, Gedanken ablegen und eine Atemübung. Die App merkt sich Hobbys und Interessen aus den Texten und gibt persönliche, motivierende Rückmeldungen. Ein Tagesziel, Serien über mehrere Tage und Erfolge zum Freischalten halten die Motivation hoch; Interessen und Erfolge liegen in einem Einstellungsmenü oben rechts. Schlichtes, augenschonendes Design in hellem Sand und Salbeigrün mit fröhlichen orangen Akzenten; Akzent-, Haupt- und Hintergrundfarbe lassen sich anpassen und ein eigenes Foto als Hintergrund wählen. In der Android-App öffnet sich Innehalten auf Wunsch automatisch, sobald man Instagram, TikTok oder YouTube startet, und gibt die App nur für die gewählte Zeit frei; Updates kommen über GitHub. Ähnlich einer Achtsamkeits-, Schlaf- oder Stimmungstagebuch-App.">
+<meta name="innehalten-version" content="2026-12-20.214849">
+<meta name="claude:search" content="Ein Gefühls-Check und Journal gegen Doomscrolling. Bevor man eine App öffnet, beantwortet man eine jedes Mal wechselnde Frage wie „Was wolltest du eigentlich?“, wählt, wie man sich fühlt, schreibt ein paar Sätze und bekommt einen Vorschlag, was man stattdessen tun kann. Wer trotzdem scrollen will, macht erst eine Atempause, die bei häufigem Durchklicken länger wird, und wählt dann ein Zeitlimit mit sanfter Erinnerung. Man markiert selbst, welche Apps guttun und welche Zeitfresser sind, sieht die geschätzte zurückgewonnene Zeit, bekommt einen Wochenrückblick und kann im Freunde-Modus ohne Druck sehen, ob Freunde ihr Tagesziel geschafft haben. Statt zu scrollen bietet ein Bereich „Entdecken“ jeden Tag eine kleine, begrenzte Auswahl aus kurzen Wissenstexten, Video-Tipps und Buchempfehlungen, passend zu den eigenen Interessen, zum Lesen, Merken und Vertiefen. Ein Abendmodus führt mit dunklen, warmen Farben durch ein kurzes Ritual: Tagesrückblick, Dankbarkeit, Gedanken ablegen und eine Atemübung. Die App merkt sich Hobbys und Interessen aus den Texten und gibt persönliche, motivierende Rückmeldungen. Ein Tagesziel, Serien über mehrere Tage und Erfolge zum Freischalten halten die Motivation hoch; Interessen und Erfolge liegen in einem Einstellungsmenü oben rechts. Schlichtes, augenschonendes Design in hellem Sand und Salbeigrün mit fröhlichen orangen Akzenten; Akzent-, Haupt- und Hintergrundfarbe lassen sich anpassen und ein eigenes Foto als Hintergrund wählen. In der Android-App öffnet sich Innehalten auf Wunsch automatisch, sobald man Instagram, TikTok oder YouTube startet, und gibt die App nur für die gewählte Zeit frei; wer heute schon eingetragen hat, sieht beim nächsten Mal nur eine Kurzkarte mit den eigenen Worten und dem Versuchszähler; Updates kommen über GitHub. Ähnlich einer Achtsamkeits-, Schlaf- oder Stimmungstagebuch-App.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
@@ -178,6 +178,12 @@ body.photo #bgimg{display:block}
 #pat,.fin{font:inherit;font-size:16px;width:100%;min-height:44px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .good{font-size:12px;color:var(--hero);font-weight:600;margin-left:6px}
 #lim{margin-top:16px}
+#qBox blockquote{margin:0 0 6px;font-size:18px;font-style:italic;overflow-wrap:anywhere}
+#qBox blockquote:empty{display:none}
+#qMore .txt{margin:2px 0 0}
+#qAsk:empty{display:none}
+#qBreath{display:flex;gap:14px;align-items:center;background:var(--chip);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+#qBreath .hint{margin:2px 0 0}
 #breathBox{display:flex;gap:14px;align-items:center;background:var(--chip);border-radius:16px;padding:14px 16px;margin-bottom:14px}
 #breathBox b{font-weight:600}
 #breathBox .hint{margin:2px 0 0}
@@ -240,7 +246,21 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 <main class="band"><div class="wrap">
 <div class="sess" id="upd" hidden role="status"><span id="updTxt"></span><a class="pri btn" id="updGo" href="https://github.com">Herunterladen</a></div>
 <div class="sess" id="sess" hidden role="status"><span id="sessTxt"></span><button class="sec" id="sessStop" type="button">Jetzt aufhören</button></div>
+<p class="trig" id="trig" hidden role="status"></p>
 <div class="grid">
+
+<section class="card" id="quick" hidden aria-labelledby="qH">
+<p class="hint" id="qTry" style="margin:0 0 6px"></p>
+<h2 id="qH" tabindex="-1"></h2>
+<div class="pq" id="qBox"><blockquote id="qQ"></blockquote><div class="lines" id="qMore"></div></div>
+<p class="pqq" id="qAsk"></p>
+<div class="row" id="qBtns"><button class="pri" id="qYes" type="button"></button><button class="sec" id="qIn" type="button">Kurz rein</button><button class="sec" id="qNew" type="button">Neu eintragen</button></div>
+<div id="qLim" hidden>
+<div id="qBreath" class="breath"><div class="mini" id="qOrb" aria-hidden="true"></div><div><b id="qBT">Kurz durchatmen</b><p class="hint">Danach wählst du, wie lange.</p></div></div>
+<div class="row" id="qMins" hidden style="margin-top:0"></div>
+<div class="row"><button class="sec" id="qNope" type="button">Doch nicht</button></div>
+</div>
+</section>
 
 <section class="card" id="eveCard" hidden aria-labelledby="h-eve">
 <form id="eform" autocomplete="off">
@@ -264,7 +284,6 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 
 <section class="card" id="checkCard" aria-labelledby="h-check">
 <form id="form" autocomplete="off">
-<p class="trig" id="trig" hidden role="status"></p>
 <div class="pq" id="pq"></div>
 <h2 id="h-check">Wie fühlst du dich gerade?</h2>
 <p class="sub">Ohne Bewertung, wähl einfach das, was am ehesten passt.</p>
@@ -455,7 +474,7 @@ const LK='innehalten.pending.v1';
 
 const inApp=/InnehaltenApp\//.test(navigator.userAgent);
 const AB=inApp&&window.InnehaltenAndroid&&typeof window.InnehaltenAndroid.status==='function'?window.InnehaltenAndroid:null;
-let trig='';
+let trig='',qCur=null,qT=null;
 const LOCALST=inApp?'Gespeichert nur auf diesem Handy. Niemand sonst sieht deine Einträge.':'Gespeichert in diesem Browser.';
 let entries=[],mode='local',db=null,uid=null,cur=null,altI=0,armed=null,aiNo=!window.claude?.use,settled=false;
 let profile={id:'profile',kind:'profile',interests:[],removed:[],auto:true};
@@ -715,13 +734,56 @@ natLoad();
 const natName=a=>{if(!a)return'';const k=String(a).toLowerCase();return NAT.find(n=>n.toLowerCase()===k)||''};
 const popWatched=()=>badApps().map(natName).filter(n=>n&&!(profile.popOff||[]).includes(n));
 function syncWatch(){if(AB)try{AB.setWatch(JSON.stringify(popWatched()))}catch(e){}}
-function setTrig(a){trig=a||'';$('trig').hidden=!trig;$('trig').textContent=trig?`Du wolltest gerade ${trig} öffnen. Kurz innehalten.`:''}
+function setTrig(a,n){trig=a||'';$('trig').hidden=!trig;$('trig').textContent=trig?(n>1?`Heute der ${n}. Versuch bei ${trig}. Kurz innehalten.`:`Du wolltest gerade ${trig} öffnen. Kurz innehalten.`):''}
+
+/* Kurzkarte: Wer heute schon eingetragen hat, sieht seine eigenen Worte statt aller Fragen */
+const TRK='innehalten.tries.v1';
+function addTry(app){const d=dk(Date.now());let o={};try{o=JSON.parse(localStorage.getItem(TRK)||'{}')||{}}catch(e){}if(o.d!==d||!o.n)o={d,n:{}};o.n[app]=(o.n[app]||0)+1;try{localStorage.setItem(TRK,JSON.stringify(o))}catch(e){}return o.n[app]}
+const eveDay=t=>new Date(t-4*36e5).toDateString();
+function quickFor(){const now=Date.now();
+ if(isEvening()){const a=entries.filter(e=>e.kind==='abend'&&eveDay(e.t)===eveDay(now)).sort((x,y)=>y.t-x.t)[0];if(a)return{eve:true,e:a}}
+ const c=entries.filter(e=>!e.kind&&!e.quick&&e.mood&&now-e.t<2*36e5&&now>=e.t).sort((x,y)=>y.t-x.t)[0];
+ return c?{eve:false,e:c}:null}
+const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/6e4));return m<60?`Vor ${m} Min.`:`Vor ${Math.floor(m/60)} Std.${m%60?' '+m%60+' Min.':''}`};
+function bedTxt(){const d=new Date(),n=d.getHours()*60+d.getMinutes();let diff=bedMin()-n;if(diff<-240)diff+=1440;return diff>0?`Schlafenszeit in ${diff>=60?Math.floor(diff/60)+' Std. ':''}${diff%60} Min.`:'Deine Schlafenszeit ist schon da.'}
+function showQuick(q,app,n){
+ qCur={q,app};const e=q.e;
+ $('qTry').textContent=n>1?`Heute der ${n}. Versuch bei ${app}`:`Du wolltest gerade ${app} öffnen`;
+ if(q.eve){
+  $('qH').textContent='Du hast den Tag schon abgeschlossen.';
+  $('qQ').textContent=e.text?`„${e.text}“`:'';
+  const r=[[e.text?'':'Dein Tag',e.text?'':DL[e.day]],['Dankbar für',e.grat],['Darf bis morgen warten',e.tom]].filter(x=>x[0]&&x[1]);
+  $('qMore').innerHTML=r.map(([k,v])=>`<div class="txt"><b>${k}:</b> ${esc(v)}</div>`).join('')+`<div class="txt hint">${esc(bedTxt())}</div>`;
+  $('qAsk').textContent='';$('qYes').textContent='Gute Nacht, Handy weg';$('qNew').hidden=true;
+ }else{
+  $('qH').textContent=`${ago(e.t)} ging es dir: ${M[e.mood]?.l||e.mood}`;
+  $('qQ').textContent=e.text?`„${e.text}“`:'';
+  $('qMore').innerHTML=e.pa?`<div class="txt hint">${esc(e.pq)} <b>${esc(e.pa)}</b></div>`:(e.text?'':'<div class="txt hint">Ohne Text eingetragen.</div>');
+  $('qAsk').textContent='Gilt das noch?';$('qYes').textContent='Ja, ich lass es';$('qNew').hidden=false;
+ }
+ $('qBtns').hidden=false;$('qLim').hidden=true;$('qMins').hidden=true;
+ $('checkCard').hidden=true;$('eveCard').hidden=true;$('trig').hidden=true;$('quick').hidden=false;
+ scrollTo({top:0});$('qH').focus({preventScroll:true})}
+function quickEntry(){const {q,app}=qCur;return{id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),mood:q.eve?'':q.e.mood,app:badApps().find(a=>natName(a)===app)||app,text:'',outcome:'',alt:q.eve?'Handy weggelegt, Zeit fürs Bett':'Kurz innegehalten und die App zu gelassen',pq:'',pa:'',quick:true,trig:app,auto:true}}
+async function quickDone(o,lim){if(!qCur)return;const e=quickEntry();setMode(document.body.classList.contains('eve'));cur=e;await finish(o,lim)}
+$('qYes').addEventListener('click',()=>quickDone('statt'));
+$('qNope').addEventListener('click',()=>quickDone('statt'));
+$('qNew').addEventListener('click',()=>{const a=trig;setMode(false);setTrig(a);$('h-check').scrollIntoView({block:'start'})});
+$('qIn').addEventListener('click',()=>{$('qBtns').hidden=true;$('qLim').hidden=false;$('qOrb').classList.add('on');let left=3;
+ const tick=()=>{if(left<=0){$('qOrb').classList.remove('on');$('qBT').textContent='Wie lange möchtest du rein?';$('qMins').hidden=false;$('qMins').querySelector('button').focus();return}
+  $('qBT').textContent=`Einmal tief durchatmen … ${left}`;left--;qT=setTimeout(tick,1000)};
+ $('qBT').textContent='';tick();$('qNope').focus()});
+$('qMins').innerHTML=MINS.map(m=>`<button class="sec" type="button" data-m="${m}">${m} Min.</button>`).join('');
+$('qMins').addEventListener('click',e=>{const b=e.target.closest('button');if(b)quickDone('trotzdem',+b.dataset.m)});
 window.innehaltenTrigger=()=>{if(!AB)return;let t=null;try{t=JSON.parse(AB.takeTrigger()||'null')}catch(e){}if(!t||!t.app)return;
  if(t.timeup){sessTick();if(!sess){setTrig('')}return}
  if(sess&&natName(sess.app)===t.app&&sess.end>Date.now())return;
  closeMenu();if(!$('rd').hidden)closeRd();if(!$('rev').hidden)closeRev(false);
  if(cur&&!$('res').classList.contains('on'))cur=null;
- setTrig(t.app);
+ const n=addTry(t.app);
+ if(!cur){const q=quickFor();if(q){setTrig(t.app,n);showQuick(q,t.app,n);return}}
+ if(!$('quick').hidden)setMode(document.body.classList.contains('eve'));
+ setTrig(t.app,n);
  if(!cur){const l=badApps(),i=l.findIndex(a=>natName(a)===t.app);if(i>=0){const r=$('a-'+i);if(r)r.checked=true}}
  scrollTo({top:0});};
 window.innehaltenResume=()=>{const was=natOn;natLoad();if(natOn!==was)renderPop();sessTick()};
@@ -768,7 +830,7 @@ function list(){
  const s=shown();
  if(!entries.length){$('list').innerHTML='<li class="empty">Noch keine Einträge. Dein erster Check-in oben landet hier.</li>';return}
  if(!s.length){$('list').innerHTML='<li class="empty">Nichts gefunden.</li>';return}
- $('list').innerHTML=s.map(e=>e.kind==='woche'?`<li class="e"><div class="meta"><span>${esc(fmt(e.t))}</span><span class="pill ok">Wochenrückblick</span>${delB(e)}</div>${e.sum?`<div class="hint">${esc(e.sum)}</div>`:''}${e.text?`<div class="txt"><b>${esc(e.q)}</b> ${esc(e.text)}</div>`:''}</li>`:e.kind==='abend'?`<li class="e"><div class="meta"><span>${esc(fmt(e.t))}</span><span class="pill ok">Abendritual</span><button class="del${armed===e.id?' sure':''}" data-id="${esc(e.id)}" type="button">${armed===e.id?'Wirklich löschen?':'Löschen'}</button></div>${eveBody(e)}${e.ai?`<div class="hint">Rückmeldung: ${esc(e.ai)}</div>`:''}</li>`:`<li class="e"><div class="meta"><span>${esc(fmt(e.t))}</span><span class="pill">${esc(M[e.mood]?.l||e.mood)}</span>${e.app?`<span>${esc(e.app)}</span>`:''}${e.outcome==='statt'?'<span class="pill ok">Etwas anderes gemacht</span>':e.outcome==='trotzdem'?`<span class="pill">Trotzdem gescrollt${esc(limTxt(e))}</span>`:''}<button class="del${armed===e.id?' sure':''}" data-id="${esc(e.id)}" type="button">${armed===e.id?'Wirklich löschen?':'Löschen'}</button></div>${e.pa?`<div class="hint">${esc(e.pq)} <b>${esc(e.pa)}</b></div>`:''}${e.text?`<div class="txt">${esc(e.text)}</div>`:''}${e.alt&&e.outcome==='statt'?`<div class="hint">Stattdessen: ${esc(e.alt)}</div>`:''}${e.ai?`<div class="hint">Rückmeldung: ${esc(e.ai)}</div>`:''}</li>`).join('');
+ $('list').innerHTML=s.map(e=>e.kind==='woche'?`<li class="e"><div class="meta"><span>${esc(fmt(e.t))}</span><span class="pill ok">Wochenrückblick</span>${delB(e)}</div>${e.sum?`<div class="hint">${esc(e.sum)}</div>`:''}${e.text?`<div class="txt"><b>${esc(e.q)}</b> ${esc(e.text)}</div>`:''}</li>`:e.kind==='abend'?`<li class="e"><div class="meta"><span>${esc(fmt(e.t))}</span><span class="pill ok">Abendritual</span><button class="del${armed===e.id?' sure':''}" data-id="${esc(e.id)}" type="button">${armed===e.id?'Wirklich löschen?':'Löschen'}</button></div>${eveBody(e)}${e.ai?`<div class="hint">Rückmeldung: ${esc(e.ai)}</div>`:''}</li>`:`<li class="e"><div class="meta"><span>${esc(fmt(e.t))}</span><span class="pill">${esc(M[e.mood]?.l||e.mood||'Kurz innegehalten')}</span>${e.app?`<span>${esc(e.app)}</span>`:''}${e.outcome==='statt'?'<span class="pill ok">Etwas anderes gemacht</span>':e.outcome==='trotzdem'?`<span class="pill">Trotzdem gescrollt${esc(limTxt(e))}</span>`:''}<button class="del${armed===e.id?' sure':''}" data-id="${esc(e.id)}" type="button">${armed===e.id?'Wirklich löschen?':'Löschen'}</button></div>${e.pa?`<div class="hint">${esc(e.pq)} <b>${esc(e.pa)}</b></div>`:''}${e.text?`<div class="txt">${esc(e.text)}</div>`:''}${e.alt&&e.outcome==='statt'?`<div class="hint">Stattdessen: ${esc(e.alt)}</div>`:''}${e.ai?`<div class="hint">Rückmeldung: ${esc(e.ai)}</div>`:''}</li>`).join('');
 }
 $('list').addEventListener('click',ev=>{const b=ev.target.closest('.del');if(!b)return;const id=b.dataset.id;if(armed===id){armed=null;drop(id)}else{armed=id;list();setTimeout(()=>{if(armed===id){armed=null;list()}},4000)}});
 $('find').addEventListener('input',list);$('fmood').addEventListener('change',list);
@@ -781,7 +843,7 @@ function bedMin(){const [h,m]=($('bedtime').value||'22:30').split(':').map(Numbe
 function isEvening(){const d=new Date(),n=d.getHours()*60+d.getMinutes(),s=(bedMin()-120+1440)%1440;return (n-s+1440)%1440<(240-s+1440)%1440}
 function bedLeft(){const d=new Date(),n=d.getHours()*60+d.getMinutes();let diff=bedMin()-n;if(diff<-240)diff+=1440;$('bedleft').textContent=diff>0?`Noch ${diff>=60?Math.floor(diff/60)+' Std. ':''}${diff%60} Min.`:'Deine Schlafenszeit ist schon da.'}
 $('bedtime').addEventListener('change',()=>{try{localStorage.setItem(BK,$('bedtime').value)}catch(e){}bedLeft()});
-function setMode(eve){document.body.classList.toggle('eve',eve);$('tEve').setAttribute('aria-selected',eve);$('tCheck').setAttribute('aria-selected',!eve);$('eveCard').hidden=!eve;$('checkCard').hidden=eve;applyTheme();if(eve){bedLeft();showStep()}else stopBreath()}
+function setMode(eve){clearTimeout(qT);$('qOrb').classList.remove('on');qCur=null;$('quick').hidden=true;document.body.classList.toggle('eve',eve);$('tEve').setAttribute('aria-selected',eve);$('tCheck').setAttribute('aria-selected',!eve);$('eveCard').hidden=!eve;$('checkCard').hidden=eve;applyTheme();if(eve){bedLeft();showStep()}else stopBreath()}
 $('tCheck').addEventListener('click',()=>setMode(false));$('tEve').addEventListener('click',()=>setMode(true));
 function showStep(){document.querySelectorAll('#eform .es').forEach((el,i)=>el.hidden=i!==step);document.querySelectorAll('#esteps i').forEach((el,i)=>el.classList.toggle('on',i<=step));$('eback').hidden=step===0;$('enext').textContent=step===3?'Ritual abschließen':'Weiter';if(step===3)startBreath();else stopBreath()}
 function startBreath(){stopBreath();const orb=$('orb'),lab=$('blab');let c=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -793,7 +855,7 @@ $('enext').addEventListener('click',async()=>{if($('eform').hidden)return;if(ste
  stopBreath();
  const e={id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),kind:'abend',mood:'',day:picked('day'),text:$('eday').value.trim(),grat:$('egrat').value.trim(),tom:$('etom').value.trim(),outcome:'abend',app:'',alt:''};
  const found=profile.learn!==false?detect([e.text,e.grat,e.tom].join(' ')):[];if(found.length)addInterests(found,'text');
- e.ai=localNight(e,found);$('nMsg').textContent=e.ai;$('nMsg').hidden=false;
+ setTrig('');e.ai=localNight(e,found);$('nMsg').textContent=e.ai;$('nMsg').hidden=false;
  $('eform').hidden=true;$('night').hidden=false;
  await put(e);if(found.length){await put(profile);renderLikes()}aiEvening(e);
  const days=new Set([...entries,e].filter(x=>x.kind==='abend').map(x=>{const d=new Date(x.t-4*36e5);return d.toDateString()}));
