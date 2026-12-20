@@ -1,6 +1,6 @@
 {
-    "versionCode":  3,
-    "versionName":  "0.3",
+    "versionCode":  4,
+    "versionName":  "0.4",
     "apk":  "https://github.com/Artdvo/innehalten/releases/latest/download/Innehalten.apk",
-    "notes":  "Innehalten öffnet sich jetzt von selbst, wenn du Instagram, TikTok und Co. startest. Einrichten im Menü unter Apps."
+    "notes":  "Neu: Deine Zeit in Apps. Innehalten zeigt dir, wie lange und wie oft du in Instagram, TikTok und Co. warst."
 }
