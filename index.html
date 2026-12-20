@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innehalten</title>
-<meta name="innehalten-version" content="2026-12-20.211252">
-<meta name="claude:search" content="Ein Gefühls-Check und Journal gegen Doomscrolling. Bevor man eine App öffnet, beantwortet man eine jedes Mal wechselnde Frage wie „Was wolltest du eigentlich?“, wählt, wie man sich fühlt, schreibt ein paar Sätze und bekommt einen Vorschlag, was man stattdessen tun kann. Wer trotzdem scrollen will, macht erst eine Atempause, die bei häufigem Durchklicken länger wird, und wählt dann ein Zeitlimit mit sanfter Erinnerung. Man markiert selbst, welche Apps guttun und welche Zeitfresser sind, sieht die geschätzte zurückgewonnene Zeit, bekommt einen Wochenrückblick und kann im Freunde-Modus ohne Druck sehen, ob Freunde ihr Tagesziel geschafft haben. Statt zu scrollen bietet ein Bereich „Entdecken“ jeden Tag eine kleine, begrenzte Auswahl aus kurzen Wissenstexten, Video-Tipps und Buchempfehlungen, passend zu den eigenen Interessen, zum Lesen, Merken und Vertiefen. Ein Abendmodus führt mit dunklen, warmen Farben durch ein kurzes Ritual: Tagesrückblick, Dankbarkeit, Gedanken ablegen und eine Atemübung. Die App merkt sich Hobbys und Interessen aus den Texten und gibt persönliche, motivierende Rückmeldungen. Ein Tagesziel, Serien über mehrere Tage und Erfolge zum Freischalten halten die Motivation hoch; Interessen und Erfolge liegen in einem Einstellungsmenü oben rechts. Schlichtes, augenschonendes Design in hellem Sand und Salbeigrün mit fröhlichen orangen Akzenten; Akzent-, Haupt- und Hintergrundfarbe lassen sich anpassen und ein eigenes Foto als Hintergrund wählen. Ähnlich einer Achtsamkeits-, Schlaf- oder Stimmungstagebuch-App.">
+<meta name="innehalten-version" content="2026-12-20.213345">
+<meta name="claude:search" content="Ein Gefühls-Check und Journal gegen Doomscrolling. Bevor man eine App öffnet, beantwortet man eine jedes Mal wechselnde Frage wie „Was wolltest du eigentlich?“, wählt, wie man sich fühlt, schreibt ein paar Sätze und bekommt einen Vorschlag, was man stattdessen tun kann. Wer trotzdem scrollen will, macht erst eine Atempause, die bei häufigem Durchklicken länger wird, und wählt dann ein Zeitlimit mit sanfter Erinnerung. Man markiert selbst, welche Apps guttun und welche Zeitfresser sind, sieht die geschätzte zurückgewonnene Zeit, bekommt einen Wochenrückblick und kann im Freunde-Modus ohne Druck sehen, ob Freunde ihr Tagesziel geschafft haben. Statt zu scrollen bietet ein Bereich „Entdecken“ jeden Tag eine kleine, begrenzte Auswahl aus kurzen Wissenstexten, Video-Tipps und Buchempfehlungen, passend zu den eigenen Interessen, zum Lesen, Merken und Vertiefen. Ein Abendmodus führt mit dunklen, warmen Farben durch ein kurzes Ritual: Tagesrückblick, Dankbarkeit, Gedanken ablegen und eine Atemübung. Die App merkt sich Hobbys und Interessen aus den Texten und gibt persönliche, motivierende Rückmeldungen. Ein Tagesziel, Serien über mehrere Tage und Erfolge zum Freischalten halten die Motivation hoch; Interessen und Erfolge liegen in einem Einstellungsmenü oben rechts. Schlichtes, augenschonendes Design in hellem Sand und Salbeigrün mit fröhlichen orangen Akzenten; Akzent-, Haupt- und Hintergrundfarbe lassen sich anpassen und ein eigenes Foto als Hintergrund wählen. In der Android-App öffnet sich Innehalten auf Wunsch automatisch, sobald man Instagram, TikTok oder YouTube startet, und gibt die App nur für die gewählte Zeit frei; Updates kommen über GitHub. Ähnlich einer Achtsamkeits-, Schlaf- oder Stimmungstagebuch-App.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
@@ -184,6 +184,10 @@ body.photo #bgimg{display:block}
 .mini{width:48px;height:48px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--acc) 35%,#fff),var(--acc));transform:scale(.7)}
 @media(prefers-reduced-motion:no-preference){.mini.on{animation:br 4s ease-in-out infinite}}
 @keyframes br{0%,100%{transform:scale(.6)}50%{transform:scale(1)}}
+.trig{margin:0 0 14px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 14%,var(--card));font-weight:600}
+.arow .pop{font-size:14px;color:var(--soft);display:inline-flex;align-items:center;gap:6px;min-height:38px}
+.arow .pop input{width:20px;height:20px;accent-color:var(--acc)}
+#popBox{padding-bottom:14px;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .sess{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--acc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line));border-radius:16px;padding:10px 14px;margin-bottom:16px;font-weight:600}
 .dlg{position:fixed;inset:0;z-index:25;display:grid;place-items:center;padding:16px}
 .dlg .box{position:relative;width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto}
@@ -260,6 +264,7 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 
 <section class="card" id="checkCard" aria-labelledby="h-check">
 <form id="form" autocomplete="off">
+<p class="trig" id="trig" hidden role="status"></p>
 <div class="pq" id="pq"></div>
 <h2 id="h-check">Wie fühlst du dich gerade?</h2>
 <p class="sub">Ohne Bewertung, wähl einfach das, was am ehesten passt.</p>
@@ -366,7 +371,12 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 <p class="hint" id="aist"></p>
 </section>
 <section class="card" id="appsP" role="tabpanel" aria-labelledby="tbApps" hidden>
-<h3 style="margin-top:0">Deine Apps</h3>
+<div id="popBox" hidden>
+<h3 style="margin-top:0">Automatisch innehalten</h3>
+<p class="sub" id="popTxt"></p>
+<div class="row" id="popBtns"><button class="pri" id="popOn" type="button">Einrichten</button></div>
+</div>
+<h3 id="appsH" style="margin-top:0">Deine Apps</h3>
 <p class="sub">Markiere, welche Apps dir guttun. Gebremst, gezählt und in deinen Mustern gezeigt werden nur die Zeitfresser.</p>
 <div id="alist"></div>
 <form id="aform" class="row" autocomplete="off"><input id="anew" class="fin" maxlength="24" placeholder="Eigene App, z. B. Snapchat" aria-label="Eigene App hinzufügen" style="flex:1 1 12em;width:auto"><button class="sec" type="submit">Hinzufügen</button></form>
@@ -409,6 +419,14 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 </aside>
 </div>
 
+<div id="pop" class="dlg" hidden><div class="scrim" id="popScrim"></div><div class="box card" role="dialog" aria-modal="true" aria-labelledby="popH">
+<h2 id="popH">Innehalten automatisch öffnen</h2>
+<p class="sub">Damit Innehalten merkt, wenn du Instagram, TikTok und Co. öffnest, braucht es die Android-Berechtigung „Bedienungshilfe“.</p>
+<p class="sub"><b>Was Innehalten damit macht:</b> Es schaut nur, welche App gerade geöffnet wird. Bildschirminhalte, Nachrichten und Eingaben liest es nicht. Nichts davon verlässt dein Handy.</p>
+<p class="sub"><b>So geht’s:</b> Tippe unten auf „Zu den Einstellungen“. Wähle dort „Installierte Apps“ oder „Heruntergeladene Apps“, dann „Innehalten“, und schalte es ein. Android warnt dabei vor „voller Kontrolle“. Das zeigt es bei jeder Bedienungshilfe.</p>
+<p class="hint">Ist der Schalter grau oder kommt „Eingeschränkte Einstellung“? Dann tippe auf „App-Infos öffnen“, oben rechts auf ⋮ und auf „Eingeschränkte Einstellungen zulassen“. Danach geht es.</p>
+<div class="row"><button class="pri" id="popGo" type="button">Zu den Einstellungen</button><button class="sec" id="popInfo" type="button">App-Infos öffnen</button><button class="sec" id="popClose" type="button">Später</button></div>
+</div></div>
 <div id="tu" class="dlg" hidden><div class="scrim"></div><div class="box card" role="alertdialog" aria-modal="true" aria-labelledby="tuH"><h2 id="tuH">Deine Zeit ist um.</h2><p class="sub">Wie geht es dir jetzt? Vielleicht ist das ein guter Moment für etwas anderes.</p><div class="row"><button class="pri" id="tuStop" type="button">Ich höre auf</button><button class="sec" id="tuMore" type="button">5 Minuten mehr</button></div></div></div>
 <div id="rev" class="dlg" hidden><div class="scrim" id="revScrim"></div><div class="box card" role="dialog" aria-modal="true" aria-labelledby="revH"><div class="shead"><h2 id="revH">Dein Wochenrückblick</h2><button class="icon" id="revClose" type="button" aria-label="Wochenrückblick schließen">×</button></div><div id="revBody"></div><h3 id="revQ"></h3><textarea id="revT" placeholder="Ein paar Worte reichen." aria-labelledby="revQ"></textarea><div class="row"><button class="pri" id="revSave" type="button">Im Journal speichern</button></div></div></div>
 <div id="rd" class="dlg" hidden><div class="scrim" id="rdScrim"></div><div class="box card" role="dialog" aria-modal="true" aria-labelledby="rdH"><div class="shead"><span class="dk" id="rdK"></span><button class="icon" id="rdClose" type="button" aria-label="Text schließen">×</button></div><h2 id="rdH" style="margin-top:4px"></h2><p class="rdb" id="rdB"></p><div class="ai" id="rdAi" hidden aria-live="polite"></div><div class="row"><button class="pri" id="rdDone" type="button">Gelesen</button><button class="sec" id="rdMore" type="button">Erzähl mir mehr</button><a class="sec btn" id="rdW" href="https://de.wikipedia.org" target="_blank" rel="noopener">Mehr dazu auf Wikipedia</a></div></div></div>
@@ -436,6 +454,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LK='innehalten.pending.v1';
 
 const inApp=/InnehaltenApp\//.test(navigator.userAgent);
+const AB=inApp&&window.InnehaltenAndroid&&typeof window.InnehaltenAndroid.status==='function'?window.InnehaltenAndroid:null;
+let trig='';
 const LOCALST=inApp?'Gespeichert nur auf diesem Handy. Niemand sonst sieht deine Einträge.':'Gespeichert in diesem Browser.';
 let entries=[],mode='local',db=null,uid=null,cur=null,altI=0,armed=null,aiNo=!window.claude?.use,settled=false;
 let profile={id:'profile',kind:'profile',interests:[],removed:[],auto:true};
@@ -488,7 +508,7 @@ $('lookReset').addEventListener('click',async()=>{T={};saveT();await kvSet('bg',
 applyTheme();renderLook();
 kvGet('bg').then(b=>{if(b instanceof Blob)setPhoto(b)});
 const sampleP=window.claude?.use?Promise.race([window.claude.use('sample').catch(()=>null),new Promise(r=>setTimeout(()=>r(null),20000))]):Promise.resolve(null);
-function setAll(arr){const p=arr.find(x=>x.id==='profile');if(p)profile=JSON.parse(JSON.stringify(p));profile.interests||=[];profile.removed||=[];entries=arr.filter(x=>x.id!=='profile'&&x.t);renderAppChips();render();renderLikes();renderApps();renderFr();renderDisc();if(!$('pq').innerHTML)renderPQ()}
+function setAll(arr){const p=arr.find(x=>x.id==='profile');if(p)profile=JSON.parse(JSON.stringify(p));profile.interests||=[];profile.removed||=[];entries=arr.filter(x=>x.id!=='profile'&&x.t);renderAppChips();syncWatch();render();renderLikes();renderApps();renderFr();renderDisc();if(!$('pq').innerHTML)renderPQ()}
 function addInterests(list,src){for(let n of Array.isArray(list)?list:[]){n=String(n).trim().slice(0,40);if(!n)continue;const k=n.toLowerCase();if(profile.removed.includes(k))continue;const f=profile.interests.find(i=>i.n.toLowerCase()===k);if(f)f.c++;else profile.interests.push({n,c:1,src})}profile.interests.sort((a,b)=>b.c-a.c);profile.interests.length=Math.min(profile.interests.length,30)}
 const topI=()=>profile.interests.slice(0,6).map(i=>i.n);
 
@@ -643,6 +663,7 @@ async function drop(id){
 $('form').addEventListener('submit',async ev=>{
  ev.preventDefault();const mood=picked('mood');if(!mood)return;
  cur={id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),mood,app:picked('app'),text:$('text').value.trim(),outcome:'',alt:'',pq:curQ?.q||'',pa:pqAnswer()};
+ if(trig){cur.trig=trig;cur.auto=true}
  const found=profile.learn!==false?detect([cur.text,curQ?.free?cur.pa:''].join(' ')):[];if(found.length)addInterests(found,'text');
  cur.ai=(PQH[cur.pa]?PQH[cur.pa]+' ':'')+localMsg(mood,found);if(found[0])cur.aiv=actFor(found[0]);
  altI=cur.aiv?0:Math.floor(Math.random()*4);const e=cur;showRes();await put(e);if(found.length){await put(profile);renderLikes()}aiCheckin(e);
@@ -653,6 +674,8 @@ $('other').addEventListener('click',()=>{altI++;showRes();put(cur)});
 async function finish(o,lim){if(!cur)return;const before=o==='statt'?stats():null;cur.outcome=o;if(lim)cur.lim=lim;const e=cur;await put(e);
  if(before){const n=before.todayN+1,g=before.g;toast(n===g?'Tagesziel geschafft! Stark.':n<g?`${n} von ${g} für heute. Weiter so!`:`Schon ${n}-mal heute. Alles über dem Ziel ist ein Bonus.`)}
  if(lim)startSess(lim,e.app,e.id);
+ if(AB){const ta=e.trig||natName(e.app);if(lim&&ta){AB.allow(ta,lim);if(e.trig)setTimeout(()=>AB.openApp(ta),350)}else if(e.trig&&o==='statt'&&!finish.stay)setTimeout(()=>AB.goHome(),1600)}
+ finish.stay=false;setTrig('');
  stopPause();cur=null;$('form').reset();onMood();nextPQ();$('res').classList.remove('on');$('form').classList.remove('off');$('lim').hidden=true;$('resBtns').hidden=false;$('text').dispatchEvent(new Event('input',{bubbles:true}));if(lim)$('sessStop').focus()}
 $('do').addEventListener('click',()=>finish('statt'));
 $('nope').addEventListener('click',()=>finish('statt'));
@@ -680,9 +703,39 @@ function sessTick(){clearTimeout(stimer);if(!sess){$('sess').hidden=true;return}
  if(l<=0){$('sess').hidden=true;if($('tu').hidden){$('tu').hidden=false;$('tuStop').focus()}return}
  $('sess').hidden=false;$('sessTxt').textContent=`Noch ${Math.floor(l/6e4)}:${String(Math.floor(l%6e4/1e3)).padStart(2,'0')} Min. ${sess.app&&sess.app!=='Andere'?'in '+sess.app:'Scrollzeit'}`;stimer=setTimeout(sessTick,1000)}
 async function patchE(id,f){const e=entries.find(x=>x.id===id);if(e)await put({...e,...f(e)})}
-async function endSess(){const id=sess?.id;sess=null;saveS();clearTimeout(stimer);$('sess').hidden=true;$('tu').hidden=true;if(id)await patchE(id,()=>({stopped:true}));toast('Stark, du hast rechtzeitig aufgehört.')}
+async function endSess(){const id=sess?.id;if(AB&&natName(sess?.app))AB.stop(natName(sess.app));sess=null;saveS();clearTimeout(stimer);$('sess').hidden=true;$('tu').hidden=true;if(id)await patchE(id,()=>({stopped:true}));toast('Stark, du hast rechtzeitig aufgehört.')}
 $('sessStop').addEventListener('click',endSess);$('tuStop').addEventListener('click',endSess);
-$('tuMore').addEventListener('click',()=>{if(!sess)return;sess.end=Date.now()+5*6e4;saveS();$('tu').hidden=true;patchE(sess.id,e=>({extra:(e.extra||0)+1}));sessTick()});
+$('tuMore').addEventListener('click',()=>{if(!sess)return;sess.end=Date.now()+5*6e4;saveS();$('tu').hidden=true;patchE(sess.id,e=>({extra:(e.extra||0)+1}));sessTick();
+ const n=natName(sess.app);if(AB&&n){AB.allow(n,5);setTimeout(()=>AB.openApp(n),350)}});
+
+/* Android: Innehalten öffnet sich bei Zeitfresser-Apps */
+let NAT=[],NATI=[],natOn=false;
+function natLoad(){if(!AB)return;try{const s=JSON.parse(AB.status()||'{}');NAT=s.known||[];NATI=s.installed||[];natOn=!!s.service}catch(e){}}
+natLoad();
+const natName=a=>{if(!a)return'';const k=String(a).toLowerCase();return NAT.find(n=>n.toLowerCase()===k)||''};
+const popWatched=()=>badApps().map(natName).filter(n=>n&&!(profile.popOff||[]).includes(n));
+function syncWatch(){if(AB)try{AB.setWatch(JSON.stringify(popWatched()))}catch(e){}}
+function setTrig(a){trig=a||'';$('trig').hidden=!trig;$('trig').textContent=trig?`Du wolltest gerade ${trig} öffnen. Kurz innehalten.`:''}
+window.innehaltenTrigger=()=>{if(!AB)return;let t=null;try{t=JSON.parse(AB.takeTrigger()||'null')}catch(e){}if(!t||!t.app)return;
+ if(t.timeup){sessTick();if(!sess){setTrig('')}return}
+ if(sess&&natName(sess.app)===t.app&&sess.end>Date.now())return;
+ closeMenu();if(!$('rd').hidden)closeRd();if(!$('rev').hidden)closeRev(false);
+ if(cur&&!$('res').classList.contains('on'))cur=null;
+ setTrig(t.app);
+ if(!cur){const l=badApps(),i=l.findIndex(a=>natName(a)===t.app);if(i>=0){const r=$('a-'+i);if(r)r.checked=true}}
+ scrollTo({top:0});};
+window.innehaltenResume=()=>{const was=natOn;natLoad();if(natOn!==was)renderPop();sessTick()};
+function renderPop(){if(!AB){$('popBox').hidden=true;return}$('popBox').hidden=false;$('appsH').style.marginTop='';
+ const w=popWatched();
+ $('popTxt').textContent=natOn?(w.length?`Ist eingeschaltet. Innehalten öffnet sich, wenn du ${w.join(', ')} öffnest. Unten kannst du einzelne Apps abwählen.`:'Ist eingeschaltet, aber keine deiner Zeitfresser-Apps ist dafür ausgewählt.'):'Innehalten kann sich von selbst öffnen, sobald du Instagram, TikTok und Co. startest. Dafür braucht es einmal eine Android-Berechtigung.';
+ $('popOn').textContent=natOn?'Einstellungen öffnen':'Einrichten'}
+function openPop(){$('pop').hidden=false;$('popGo').focus()}
+function closePop(){$('pop').hidden=true;$('popOn').focus()}
+$('popOn').addEventListener('click',()=>natOn?AB.openAccessibility():openPop());
+$('popGo').addEventListener('click',()=>{$('pop').hidden=true;AB.openAccessibility()});
+$('popInfo').addEventListener('click',()=>AB.openAppInfo());
+$('popClose').addEventListener('click',closePop);$('popScrim').addEventListener('click',closePop);
+$('alist').addEventListener('change',e=>{const c=e.target.closest('input[data-pop]');if(!c)return;const s=new Set(profile.popOff||[]);c.checked?s.delete(c.dataset.pop):s.add(c.dataset.pop);profile.popOff=[...s];appsChanged()});
 addEventListener('visibilitychange',()=>{if(!document.hidden)sessTick()});
 
 function bucket(t){let h=new Date(t).getHours();if(h<5)h+=24;return TIMES.find(x=>h>=x[1]&&h<x[2])[0]}
@@ -819,9 +872,10 @@ const hm=m=>m>=60?`${Math.floor(m/60)} Std. ${m%60} Min.`:`${m} Min.`;
 
 /* Gute und schlechte Apps */
 function renderApps(){const g=profile.good||[],mine=profile.myApps||[];
- $('alist').innerHTML=allApps().map((a,i)=>`<div class="arow"><b>${esc(a)}</b><div class="seg" role="group" aria-label="${esc(a)}"><button type="button" data-a="${i}" data-g="0" aria-pressed="${!g.includes(a)}">Zeitfresser</button><button type="button" data-a="${i}" data-g="1" aria-pressed="${g.includes(a)}">Tut mir gut</button></div>${mine.includes(a)?`<button class="del" type="button" data-x="${i}" aria-label="${esc(a)} entfernen">Entfernen</button>`:''}</div>`).join('');
+ $('alist').innerHTML=allApps().map((a,i)=>`<div class="arow"><b>${esc(a)}</b><div class="seg" role="group" aria-label="${esc(a)}"><button type="button" data-a="${i}" data-g="0" aria-pressed="${!g.includes(a)}">Zeitfresser</button><button type="button" data-a="${i}" data-g="1" aria-pressed="${g.includes(a)}">Tut mir gut</button></div>${AB&&natName(a)&&!g.includes(a)?`<label class="pop"><input type="checkbox" data-pop="${esc(natName(a))}"${(profile.popOff||[]).includes(natName(a))?'':' checked'}>Innehalten öffnen${NATI.includes(natName(a))?'':' (nicht installiert)'}</label>`:''}${mine.includes(a)?`<button class="del" type="button" data-x="${i}" aria-label="${esc(a)} entfernen">Entfernen</button>`:''}</div>`).join('');
+ renderPop();
  $('typs').innerHTML=[5,10,20,30,45,60].map(m=>`<input type="radio" name="typ" id="ty-${m}" value="${m}"${(profile.typ||20)===m?' checked':''}><label for="ty-${m}">${m===60?'1 Std.':m+' Min.'}</label>`).join('')}
-function appsChanged(){renderApps();renderAppChips();render();put(profile)}
+function appsChanged(){renderApps();renderAppChips();syncWatch();render();put(profile)}
 $('alist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=allApps();
  if(b.dataset.x!=null){const a=l[+b.dataset.x];profile.myApps=(profile.myApps||[]).filter(x=>x!==a);profile.good=(profile.good||[]).filter(x=>x!==a)}
  else{const a=l[+b.dataset.a],s=new Set(profile.good||[]);b.dataset.g==='1'?s.add(a):s.delete(a);profile.good=[...s]}
@@ -976,7 +1030,7 @@ $('rdDone').addEventListener('click',async()=>{const id=rdId;closeRd();await mar
 $('rdMore').addEventListener('click',async()=>{const d=DM[rdId];if(!d)return;$('rdMore').disabled=true;$('rdAi').hidden=false;$('rdAi').textContent='Einen Moment …';
  const r=await ask(`Du bist der Wissensbegleiter in „Innehalten“, einer App, die Menschen hilft, weniger zu scrollen. Jemand hat gerade diesen kurzen Text gelesen und möchte mehr wissen:\nTitel: ${d.t}\nText: ${d.b}\nErzähl in 4 bis 6 kurzen Sätzen auf Deutsch in Du-Form etwas Überraschendes, das darüber hinausgeht. Nur gut gesicherte Fakten. Wenn etwas noch erforscht wird, sag das. Keine Emojis. Antworte nur mit JSON {"text":"..."}.`);
  if(r&&r.text){$('rdAi').textContent=String(r.text).slice(0,1200)}else{$('rdAi').textContent='Gerade keine Antwort von Claude. Über „Mehr dazu auf Wikipedia“ findest du mehr.';$('rdMore').hidden=true}});
-$('discGo').addEventListener('click',async()=>{if(cur){cur.alt='Etwas Neues entdecken statt scrollen';await finish('statt')}dFilter='today';const f=$('df-today');if(f)f.checked=true;renderDisc();$('disc').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('h-disc').focus()});
+$('discGo').addEventListener('click',async()=>{if(cur){cur.alt='Etwas Neues entdecken statt scrollen';finish.stay=true;await finish('statt')}dFilter='today';const f=$('df-today');if(f)f.checked=true;renderDisc();$('disc').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('h-disc').focus()});
 
 /* Einstellungsmenü */
 let lastFocus=null;
@@ -988,12 +1042,13 @@ $('nextB').addEventListener('click',()=>openMenu('bad'));
 $('mclose').addEventListener('click',closeMenu);$('scrim').addEventListener('click',closeMenu);
 $('tbLikes').addEventListener('click',()=>tab('likes'));$('tbBad').addEventListener('click',()=>tab('bad'));$('tbLook').addEventListener('click',()=>tab('look'));
 $('tbApps').addEventListener('click',()=>tab('apps'));$('tbFr').addEventListener('click',()=>tab('fr'));
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('rd').hidden)closeRd();else if(!$('rev').hidden)closeRev(false);else closeMenu()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pop').hidden)closePop();else if(!$('rd').hidden)closeRd();else if(!$('rev').hidden)closeRev(false);else closeMenu()}});
 sessTick();
 
 function setSt(s){$('st').textContent=s}
 setAll(readLocal());
 setSt(LOCALST);
+innehaltenTrigger();
 
 /* Updates in der Android-App */
 const WV=document.querySelector('meta[name="innehalten-version"]')?.content||'dev';
