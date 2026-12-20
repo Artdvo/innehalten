@@ -1,0 +1,6 @@
+{
+    "versionCode":  2,
+    "versionName":  "0.2",
+    "apk":  "https://github.com/Artdvo/innehalten/releases/latest/download/Innehalten.apk",
+    "notes":  "Automatische Updates: Die App holt Neues selbst aus dem Internet."
+}
