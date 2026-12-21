@@ -2,5 +2,6 @@
     "versionCode":  4,
     "versionName":  "0.4",
     "apk":  "https://github.com/Artdvo/innehalten/releases/latest/download/Innehalten.apk",
-    "notes":  "Neu: Deine Zeit in Apps. Innehalten zeigt dir, wie lange und wie oft du in Instagram, TikTok und Co. warst."
+    "notes":  "Neu: Deine Zeit in Apps. Innehalten zeigt dir, wie lange und wie oft du in Instagram, TikTok und Co. warst.",
+    "notes_en":  "New: Your time in apps. Innehalten shows you how long and how often you were in Instagram, TikTok and the like."
 }
