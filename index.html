@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innehalten</title>
-<meta name="innehalten-version" content="2026-12-21.203500">
+<meta name="innehalten-version" content="2026-12-21.211500">
 <meta name="claude:search" content="Ein Gefühls-Check und Journal gegen Doomscrolling. Bevor man eine App öffnet, beantwortet man eine jedes Mal wechselnde Frage wie „Was wolltest du eigentlich?“, wählt, wie man sich fühlt, schreibt ein paar Sätze und bekommt einen Vorschlag, was man stattdessen tun kann. Wer trotzdem scrollen will, macht erst eine Atempause, die bei häufigem Durchklicken länger wird, und wählt dann ein Zeitlimit mit sanfter Erinnerung. Man markiert selbst, welche Apps guttun und welche Zeitfresser sind, sieht die geschätzte zurückgewonnene Zeit, bekommt einen Wochenrückblick und kann im Freunde-Modus ohne Druck sehen, ob Freunde ihr Tagesziel geschafft haben. Statt zu scrollen bietet ein Bereich „Entdecken“ jeden Tag eine kleine, begrenzte Auswahl aus kurzen Wissenstexten, Video-Tipps und Buchempfehlungen, passend zu den eigenen Interessen, zum Lesen, Merken und Vertiefen. Zu Interessen wie Techno und Festivals gibt es eigene Themenwelten mit Wissen, Video- und Buchtipps, einem Quiz des Tages, einem kleinen Beatmaker zum Selberbauen und einem Vorfreude-Countdown mit Packliste. Ein Abendmodus führt mit dunklen, warmen Farben durch ein kurzes Ritual: Tagesrückblick, Dankbarkeit, Gedanken ablegen und eine Atemübung. Die App merkt sich Hobbys und Interessen aus den Texten und gibt persönliche, motivierende Rückmeldungen. Ein Tagesziel, Serien über mehrere Tage und Erfolge zum Freischalten halten die Motivation hoch; Interessen und Erfolge liegen in einem Einstellungsmenü oben rechts. Schlichtes, augenschonendes Design in hellem Sand und Salbeigrün mit fröhlichen orangen Akzenten; Akzent-, Haupt- und Hintergrundfarbe lassen sich anpassen und ein eigenes Foto als Hintergrund wählen. In der Android-App öffnet sich Innehalten auf Wunsch automatisch, sobald man Instagram, TikTok oder YouTube startet, und gibt die App nur für die gewählte Zeit frei; wer heute schon eingetragen hat, sieht beim nächsten Mal nur eine Kurzkarte mit den eigenen Worten und dem Versuchszähler; eine Karte zeigt die echte Bildschirmzeit und wie oft man die Zeitfresser-Apps heute und in den letzten 7 Tagen geöffnet hat, mit achtsamem Vergleich; Updates kommen über GitHub. Ähnlich einer Achtsamkeits-, Schlaf- oder Stimmungstagebuch-App.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -261,6 +261,8 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 .share{display:grid;gap:4px;margin:0 0 14px}.share button{justify-self:start}
 .rdb.poem{font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.7}
 .why{font-weight:600;color:var(--hero)}
+#world .wadd button[aria-pressed=true]{background:var(--tint);border-color:var(--hero)}
+#wAdd{width:auto;max-width:100%}
 .rdb{font-size:18px;line-height:1.65;margin:0}
 #rdAi,.rdb{white-space:pre-wrap}
 .sheet{grid-template-columns:minmax(0,1fr)}
@@ -1301,14 +1303,137 @@ Abends schrieb er seiner Schwester. Keine Nachricht, sondern eine echte Karte, d
 
 Er legte Ruths Karte zurück an ihre Stelle. Es fühlte sich falsch an, sie herauszunehmen. Dann packte er das Buch ein.`}
 ]);
+/* Nischen-Pakete: jedes Hobby bekommt Wissen, Videos, Quiz und eine eigene Themenwelt */
+const PACKS=[
+{k:'basketball',n:'Basketball',i:'Basketball',re:/basketball/,
+ t:[['Erfunden mit Pfirsichkörben','Wie ein Lehrer ein Spiel für den Winter suchte.','1891 sollte der Sportlehrer James Naismith in Springfield in den USA ein Spiel für die Halle erfinden, damit seine Schüler im Winter beschäftigt sind. Er nagelte zwei Pfirsichkörbe an das Geländer der Turnhalle. Nach jedem Treffer musste jemand mit einer Leiter den Ball wieder herausholen. Erst Jahre später schnitt man die Körbe unten auf.','James Naismith'],
+  ['Warum der Korb auf 3,05 Metern hängt','Eine Höhe, die nie geändert wurde.','Das Geländer, an das Naismith seine Körbe nagelte, war zufällig zehn Fuß hoch, also etwa 3,05 Meter. Diese Höhe gilt bis heute, für Profis genauso wie für Kinder im Verein. Spieler sind seitdem viel größer geworden, der Korb nicht.','Basketball']],
+ v:[['Wurftechnik verbessern','Ein Tutorial zum Mitmachen am nächsten Korb.','Basketball Wurftechnik lernen Tutorial']],
+ q:[['Wer hat Basketball erfunden?',['James Naismith','Michael Jordan','Dirk Nowitzki'],0,'James Naismith, 1891, damals ein Sportlehrer in Springfield.'],
+  ['Wie hoch hängt ein Basketballkorb?',['2,50 m','3,05 m','3,50 m'],1,'3,05 Meter, also zehn Fuß, seit über 130 Jahren.'],
+  ['Mit welchem Team wurde Dirk Nowitzki 2011 NBA-Meister?',['Los Angeles Lakers','Dallas Mavericks','Chicago Bulls'],1,'Mit den Dallas Mavericks, für die er seine ganze NBA-Karriere spielte.']]},
+{k:'tennis',n:'Tennis',i:'Tennis',re:/^tennis/,
+ t:[['Warum Tennis 15, 30, 40 zählt','Niemand weiß es genau.','Die Zählweise ist Hunderte Jahre alt. Eine Vermutung: Früher zeigte man den Spielstand auf einer Uhr mit Viertelstunden an, also 15, 30, 45. Aus 45 wurde mit der Zeit 40, vielleicht weil es kürzer auszusprechen ist. Sicher belegt ist das aber nicht. Auch woher das englische „love“ für null kommt, ist umstritten.','Tennis'],
+  ['Das längste Match der Geschichte','Elf Stunden, drei Tage.','2010 spielten John Isner und Nicolas Mahut in Wimbledon gegeneinander. Das Match dauerte insgesamt über elf Stunden und ging über drei Tage. Der letzte Satz endete 70:68. Danach wurden die Regeln geändert, damit so etwas nicht mehr passiert: Heute gibt es auch im letzten Satz einen Tiebreak.','Isner–Mahut-Match']],
+ v:[['Die perfekte Vorhand','Technik Schritt für Schritt erklärt.','Tennis Vorhand Technik lernen']],
+ q:[['Welcher Punktestand kommt nach 30?',['35','40','45'],1,'Nach 30 kommt 40, dann der Spielgewinn.'],
+  ['Wie lange dauerte das längste Tennismatch?',['Etwa 5 Stunden','Etwa 8 Stunden','Über 11 Stunden'],2,'Isner gegen Mahut in Wimbledon 2010, verteilt auf drei Tage.'],
+  ['Wer gewann 1988 alle vier großen Turniere und Olympia-Gold?',['Steffi Graf','Serena Williams','Martina Navratilova'],0,'Steffi Graf, der sogenannte „Golden Slam“. Das hat sonst noch niemand im Einzel geschafft.']]},
+{k:'klettern',n:'Klettern & Bouldern',i:'Klettern',re:/kletter|boulder/,
+ t:[['Bouldern: Klettern ohne Seil','Warum es so viele Leute gepackt hat.','Beim Bouldern klettert man nur so hoch, dass man gefahrlos auf dicke Matten springen kann, meist bis etwa vier Meter. Man braucht kein Seil und keinen Partner, nur Schuhe. Jede Route ist wie ein kleines Rätsel für den ganzen Körper. Seit den Spielen von Tokio 2020 ist Sportklettern olympisch.','Bouldern'],
+  ['Warum Kletterer weißes Pulver benutzen','Magnesia gegen rutschige Hände.','Das weiße Pulver heißt Magnesia, chemisch meist Magnesiumcarbonat. Es saugt den Schweiß von den Händen auf, damit sie nicht von den Griffen rutschen. In vielen Hallen benutzt man es als Flüssigkreide oder in einem Stoffbeutel, damit weniger Staub in der Luft ist.','Magnesia (Sport)']],
+ v:[['Bouldern für Anfänger','Die wichtigsten Techniken für den ersten Hallenbesuch.','Bouldern Anfänger Tipps Technik']],
+ q:[['Was schützt beim Bouldern statt eines Seils?',['Ein Helm','Dicke Matten','Ein Netz'],1,'Man klettert nur in Sprunghöhe, darunter liegen dicke Matten.'],
+  ['Seit welchen Spielen ist Sportklettern olympisch?',['Peking 2008','London 2012','Tokio 2020'],2,'Seit Tokio 2020, die Spiele fanden 2021 statt.'],
+  ['Wofür ist Magnesia beim Klettern da?',['Gegen Schweiß an den Händen','Als Kleber für Griffe','Zum Markieren der Route'],0,'Es hält die Hände trocken, damit sie besser greifen.']]},
+{k:'skaten',n:'Skaten',i:'Skaten',re:/skat/,
+ t:[['Skaten begann als Surfen auf der Straße','Kalifornien, leere Pools und eine Dürre.','In den 1950er- und 1960er-Jahren schraubten Surfer in Kalifornien Rollen unter Bretter, um auch ohne Wellen zu „surfen“. In den 1970ern gab es dort eine Dürre, viele Swimmingpools blieben leer. Skater fuhren in den runden Becken, und daraus entstand das Fahren in Rampen und Bowls.','Skateboard'],
+  ['Wer den Ollie erfunden hat','Der Sprung, auf dem fast alle Tricks aufbauen.','Beim Ollie springt der Skater mit dem Brett in die Luft, ohne es mit den Händen festzuhalten. Erfunden hat ihn Alan „Ollie“ Gelfand Ende der 1970er auf Rampen. Rodney Mullen brachte ihn Anfang der 1980er auf ebenen Boden. Fast jeder moderne Trick baut darauf auf.','Ollie']],
+ v:[['Den ersten Ollie lernen','Schritt für Schritt, auch auf Gras zum Üben.','Ollie lernen Anfänger Skateboard deutsch']],
+ q:[['Wo ist Skateboarding entstanden?',['In Kalifornien','In Australien','In Japan'],0,'In Kalifornien, als Surfen auf der Straße.'],
+  ['Wonach ist der Ollie benannt?',['Nach einem Hund','Nach seinem Erfinder','Nach einer Stadt'],1,'Nach Alan „Ollie“ Gelfand.'],
+  ['Seit wann ist Skateboarding olympisch?',['Seit Tokio 2020','Seit Rio 2016','Gar nicht'],0,'Seit Tokio 2020, zusammen mit Klettern und Surfen.']]},
+{k:'reiten',n:'Pferde & Reiten',i:'Reiten',re:/reiten|pferd/,
+ t:[['Pferde dösen im Stehen','Aber für Tiefschlaf legen sie sich hin.','Pferde haben in den Beinen eine Art Sperrmechanismus aus Sehnen und Bändern. Damit können sie im Stehen dösen, ohne umzufallen. Als Fluchttiere können sie so schnell loslaufen. Für den Tiefschlaf müssen sie sich aber hinlegen, meist nur kurz und am liebsten, wenn andere Pferde Wache halten.','Hauspferd'],
+  ['Pferde sehen fast rundherum','Nur zwei Stellen bleiben unsichtbar.','Weil ihre Augen seitlich am Kopf sitzen, überblicken Pferde fast ihre ganze Umgebung. Blind sind sie nur direkt vor der Nase und direkt hinter sich. Deshalb soll man sich einem Pferd nie lautlos von hinten nähern, sondern es ansprechen, damit es weiß, wo man ist.','Auge des Pferdes']],
+ v:[['Pferdesprache verstehen','Was Ohren, Schweif und Haltung verraten.','Pferdesprache verstehen Körpersprache Pferd']],
+ q:[['Wo sieht ein Pferd nichts?',['Seitlich','Direkt hinter sich','Nach oben'],1,'Direkt hinter sich und direkt vor der Nase.'],
+  ['Woher kommt „Einem geschenkten Gaul schaut man nicht ins Maul“?',['Am Gebiss erkennt man das Alter','Pferde beißen gern','Pferde mögen keine Zahnärzte'],0,'An den Zähnen kann man das Alter eines Pferdes schätzen. Bei einem Geschenk prüft man das nicht.'],
+  ['Wie schlafen Pferde tief?',['Im Stehen','Im Liegen','Gar nicht'],1,'Dösen geht im Stehen, Tiefschlaf nur im Liegen.']]},
+{k:'schwimmen',n:'Schwimmen',i:'Schwimmen',re:/schwimm/,
+ t:[['23-mal Olympia-Gold','Der erfolgreichste Olympionike aller Zeiten.','Der US-Schwimmer Michael Phelps gewann zwischen 2004 und 2016 insgesamt 28 olympische Medaillen, 23 davon in Gold. Allein 2008 in Peking holte er acht Goldmedaillen bei einem einzigen Spiel. Kein anderer Mensch hat bei Olympischen Spielen so viele Medaillen gewonnen.','Michael Phelps'],
+  ['Nach dem Essen nicht schwimmen?','Ein Mythos, den fast jeder kennt.','Viele haben als Kind gehört, dass man nach dem Essen eine Stunde warten muss, sonst bekommt man Krämpfe und geht unter. Belege dafür gibt es kaum. Nach einem großen Essen fühlt man sich beim Sport vielleicht schwer und unwohl, gefährlich ist es aber nicht. Wirklich riskant sind Alkohol, Erschöpfung und Schwimmen allein in offenen Gewässern.','Baden (Freizeit)']],
+ v:[['Kraulen lernen als Erwachsener','Technik, Atmung, erste Bahnen.','Kraulen lernen Erwachsene Technik Atmung']],
+ q:[['Wie viele olympische Goldmedaillen hat Michael Phelps?',['8','15','23'],2,'23 Gold, insgesamt 28 Medaillen.'],
+  ['Wie lang ist ein olympisches Schwimmbecken?',['25 m','50 m','100 m'],1,'50 Meter, die sogenannte Langbahn.'],
+  ['Welcher Stil ist meistens am schnellsten?',['Brust','Rücken','Kraul'],2,'Kraul. Deshalb schwimmen beim Freistil fast alle Kraul.']]},
+{k:'laufen',n:'Laufen',i:'Laufen',re:/^laufen|jogg|marathon/,
+ t:[['Warum ein Marathon 42,195 km lang ist','Schuld war eine Königsfamilie.','Bei den Olympischen Spielen 1908 in London sollte der Marathon am Schloss Windsor starten und vor der königlichen Loge im Stadion enden. So kamen genau 42,195 Kilometer zusammen. Später wurde diese Länge offiziell festgelegt. Davor waren Marathons mal kürzer, mal länger.','Marathonlauf'],
+  ['Unter zwei Stunden','Ein Rekord, der offiziell nicht zählt.','2019 lief der Kenianer Eliud Kipchoge in Wien einen Marathon in 1:59:40 Stunden, als erster Mensch unter zwei Stunden. Der Lauf war speziell vorbereitet, mit wechselnden Tempomachern und einem Auto, das die ideale Linie vorgab. Deshalb gilt er nicht als offizieller Weltrekord. Gezeigt hat er trotzdem, was möglich ist.','Eliud Kipchoge']],
+ v:[['Laufen für Anfänger','Wie du ohne Seitenstechen deine ersten 5 Kilometer schaffst.','Laufen Anfänger 5 km Plan']],
+ q:[['Wie lang ist ein Marathon?',['40 km','42,195 km','45 km'],1,'42,195 Kilometer, seit den Spielen 1908 in London.'],
+  ['Wer lief als erster Mensch einen Marathon unter 2 Stunden?',['Usain Bolt','Eliud Kipchoge','Haile Gebrselassie'],1,'Eliud Kipchoge, 2019 in Wien, in 1:59:40.'],
+  ['Nach welcher Stadt ist der Marathon benannt?',['Nach einer Stadt in Griechenland','Nach einer Stadt in Italien','Nach einer Stadt in England'],0,'Nach Marathon in Griechenland. Der Legende nach lief ein Bote von dort nach Athen.']]},
+{k:'rad',n:'Radfahren',i:'Radfahren',re:/radfahr|fahrrad|mountainbike|bmx/,
+ t:[['Das Fahrrad kommt aus Mannheim','Ohne Pedale, aber mit großer Wirkung.','1817 fuhr Karl Drais in Mannheim mit seiner „Laufmaschine“ durch die Stadt. Sie hatte zwei Räder und eine Lenkung, aber keine Pedale: Man stieß sich mit den Füßen ab. Eine Vermutung ist, dass Drais nach einem Jahr mit Missernten und teurem Pferdefutter eine Alternative zum Pferd suchte. Pedale kamen erst Jahrzehnte später.','Laufmaschine'],
+  ['Warum ein Fahrrad nicht umfällt','Die Wissenschaft rätselt bis heute.','Lange dachte man, ein fahrendes Rad bleibe wegen der Kreiselkräfte der Räder stabil. 2011 bauten Forschende ein Fahrrad, bei dem diese Effekte ausgeschaltet waren, und es stabilisierte sich trotzdem selbst. Wie genau ein Fahrrad sich ausbalanciert, ist also komplizierter als gedacht und noch nicht vollständig erklärt.','Fahrradphysik']],
+ v:[['Fahrrad selbst reparieren','Platten flicken in zehn Minuten.','Fahrradschlauch flicken Anleitung']],
+ q:[['Wer erfand die Laufmaschine, den Vorläufer des Fahrrads?',['Karl Benz','Karl Drais','Gottlieb Daimler'],1,'Karl Drais, 1817 in Mannheim.'],
+  ['Was fehlte der ersten Laufmaschine?',['Die Lenkung','Die Pedale','Die Räder'],1,'Man stieß sich mit den Füßen vom Boden ab.'],
+  ['Seit wann gibt es die Tour de France?',['1903','1936','1958'],0,'Seit 1903. Sie ist eines der ältesten Radrennen der Welt.']]},
+{k:'kampf',n:'Kampfsport',i:'Kampfsport',re:/kampfsport|boxen|judo|karate/,
+ t:[['Judo heißt „sanfter Weg“','Siegen, indem man nachgibt.','Judo wurde 1882 von Kanō Jigorō in Tokio gegründet. Der Name bedeutet „sanfter Weg“. Die Idee: Man nutzt die Kraft und Bewegung des Gegners, statt nur dagegen zu drücken. Seit 1964 ist Judo olympisch, zum ersten Mal bei den Spielen in Tokio.','Judo'],
+  ['Warum Boxer seilspringen','Mehr als nur Aufwärmen.','Seilspringen trainiert Ausdauer, schnelle Füße, Rhythmus und Koordination auf einmal. Genau das brauchen Boxer im Ring: leichte, schnelle Schritte, ohne aus dem Gleichgewicht zu kommen. Für dich zu Hause ist es eines der effektivsten Kurztrainings. Schon drei Minuten bringen dich ins Schwitzen.','Seilspringen']],
+ v:[['Schattenboxen für Anfänger','Ein kurzes Training ohne Geräte.','Schattenboxen Anfänger Training zu Hause']],
+ q:[['Was bedeutet „Judo“?',['Starke Faust','Sanfter Weg','Schneller Fuß'],1,'„Sanfter Weg“. Man nutzt die Kraft des Gegners.'],
+  ['Was bedeutet „Karate“?',['Leere Hand','Harter Schlag','Weißer Gürtel'],0,'„Leere Hand“, also Kämpfen ohne Waffen.'],
+  ['Seit wann ist Judo olympisch?',['1936','1964','2000'],1,'Seit 1964 in Tokio.']]},
+{k:'tanzen',n:'Tanzen',i:'Tanzen',re:/tanz/,
+ t:[['Von der Bronx zu Olympia','Wie Breaking um die Welt ging.','Breaking, oft Breakdance genannt, entstand in den 1970er-Jahren in der Bronx in New York. DJs verlängerten die Instrumentalstellen von Funk-Songs, die „Breaks“, und Tänzer zeigten dazu ihre Moves auf dem Boden. Aus Blockpartys wurde eine weltweite Kultur. 2024 in Paris war Breaking zum ersten Mal olympisch.','Breakdance'],
+  ['Tanzen trainiert mehr als den Körper','Schritte merken, Takt halten, reagieren.','Beim Tanzen muss das Gehirn viel gleichzeitig: Schritte erinnern, den Takt halten, den Raum und andere Menschen im Blick behalten. Studien mit älteren Menschen deuten darauf hin, dass regelmäßiges Tanzen Gleichgewicht und Gedächtnis stärken kann. Und es macht einfach gute Laune.','Tanz']],
+ v:[['Eine einfache Choreo lernen','Zum Nachtanzen im Wohnzimmer.','einfache Choreografie lernen Anfänger Tutorial']],
+ q:[['Wo ist Breaking entstanden?',['In Paris','In der Bronx in New York','In Berlin'],1,'In der Bronx, in den 1970er-Jahren.'],
+  ['Bei welchen Spielen war Breaking erstmals olympisch?',['Tokio 2020','Paris 2024','Los Angeles 2028'],1,'Paris 2024.'],
+  ['Aus welcher Gegend kommt der Tango?',['Rund um Buenos Aires und Montevideo','Aus Spanien','Aus Brasilien'],0,'Vom Río de la Plata, also Argentinien und Uruguay.']]},
+{k:'foto',n:'Fotografie',i:'Fotografieren',re:/fotograf|kamera/,
+ t:[['Das erste Foto brauchte Stunden','Ein Blick aus dem Fenster, ganz langsam.','Das älteste erhaltene Foto der Welt machte Nicéphore Niépce um 1826 in Frankreich. Es zeigt den Blick aus seinem Arbeitszimmer auf Dächer und einen Hof. Die Belichtung dauerte viele Stunden, vielleicht sogar Tage. Deshalb scheint die Sonne auf dem Bild von zwei Seiten.','Blick aus dem Arbeitszimmer in Le Gras'],
+  ['Die Drittel-Regel','Ein einfacher Trick für schönere Bilder.','Teil das Bild in Gedanken mit je zwei Linien waagerecht und senkrecht in neun gleiche Felder. Setzt du das Wichtigste auf eine der Linien oder Kreuzungen statt in die Mitte, wirkt das Bild oft spannender. Den Horizont legst du auf das obere oder untere Drittel. Viele Handykameras können dieses Raster einblenden.','Drittel-Regel']],
+ v:[['Bessere Handyfotos','Licht, Perspektive und Bildaufbau einfach erklärt.','bessere Handyfotos Tipps Bildaufbau']],
+ q:[['Ungefähr wann entstand das älteste erhaltene Foto?',['1726','1826','1926'],1,'Um 1826, von Nicéphore Niépce.'],
+  ['Wohin setzt man bei der Drittel-Regel das Wichtigste?',['Genau in die Mitte','Auf eine Drittel-Linie','Ganz an den Rand'],1,'Auf eine der Linien oder Kreuzungspunkte.'],
+  ['Was ist die „goldene Stunde“?',['Die Zeit kurz nach Sonnenaufgang und vor Sonnenuntergang','Die Mittagszeit','Mitternacht'],0,'Dann ist das Licht warm, weich und schmeichelt fast jedem Motiv.']]},
+{k:'schach',n:'Schach & Denkspiele',i:'Brett- und Denkspiele',re:/denkspiel|schach|brettspiel|puzzle/,
+ t:[['Mehr Partien als Atome','Warum Schach nie langweilig wird.','Der Mathematiker Claude Shannon schätzte, dass es beim Schach etwa 10 hoch 120 mögliche Partien gibt, eine Eins mit 120 Nullen. Im beobachtbaren Universum gibt es nach Schätzungen nur etwa 10 hoch 80 Atome. Selbst wenn alle Menschen ständig spielen würden, käme fast jede Partie zum ersten Mal vor.','Shannon-Zahl'],
+  ['Als der Computer den Weltmeister schlug','Ein Wendepunkt im Jahr 1997.','1997 verlor Schachweltmeister Garri Kasparow einen Wettkampf über sechs Partien gegen den IBM-Computer Deep Blue. Es war das erste Mal, dass ein Computer einen amtierenden Weltmeister in einem solchen Wettkampf besiegte. Heute spielen Schachprogramme weit besser als jeder Mensch, und trotzdem ist Schach unter Menschen beliebter denn je.','Deep Blue']],
+ v:[['Schach lernen in 15 Minuten','Alle Regeln einfach erklärt.','Schach lernen Regeln Anfänger deutsch']],
+ b:[['Schachnovelle','Stefan Zweig','Auf einem Schiff trifft ein Schachweltmeister auf einen Mann, der in Gefangenschaft nur im Kopf Schach gespielt hat. Kurz, spannend und kostenlos online, weil das Buch gemeinfrei ist.']],
+ q:[['Welche Figur zieht in L-Form?',['Läufer','Springer','Turm'],1,'Der Springer, und er darf als einzige Figur über andere springen.'],
+  ['Wann schlug ein Computer erstmals einen Weltmeister im Wettkampf?',['1977','1997','2007'],1,'1997, Deep Blue gegen Garri Kasparow.'],
+  ['Wie viele Felder hat ein Schachbrett?',['49','64','81'],1,'8 mal 8, also 64 Felder.']]},
+{k:'anime',n:'Anime & Manga',i:'Anime & Manga',re:/anime|manga/,kw:['anime','manga','ghibli','one piece','naruto'],act:'Lies ein Kapitel Manga oder schau eine Folge bewusst, statt 30 Clips.',
+ t:[['Manga liest man von rechts nach links','Und das hat einen einfachen Grund.','In Japan schreibt man traditionell von oben nach unten und von rechts nach links. Deshalb beginnen Manga dort, wo bei uns die letzte Seite ist, und auch die Bildfelder liest man von rechts nach links. Früher wurden Manga für Europa gespiegelt, heute bleiben sie fast immer im Original, damit die Zeichnungen nicht verfälscht werden.','Manga'],
+  ['Ein Anime mit Oscar','Wie Studio Ghibli Geschichte schrieb.','2003 gewann „Chihiros Reise ins Zauberland“ von Hayao Miyazaki den Oscar als bester Animationsfilm, als erster und lange einziger handgezeichneter Film aus Japan. Studio Ghibli ist berühmt dafür, dass vieles noch von Hand gezeichnet wird. Für manche Szenen von wenigen Sekunden arbeiten Zeichner Wochen.','Chihiros Reise ins Zauberland']],
+ v:[['Wie Studio Ghibli Filme zeichnet','Ein Blick hinter die Kulissen.','Studio Ghibli Doku hinter den Kulissen']],
+ q:[['In welche Richtung liest man einen japanischen Manga?',['Von links nach rechts','Von rechts nach links','Von unten nach oben'],1,'Von rechts nach links, wie japanische Bücher.'],
+  ['Welcher Ghibli-Film gewann einen Oscar?',['Mein Nachbar Totoro','Chihiros Reise ins Zauberland','Prinzessin Mononoke'],1,'Chihiros Reise ins Zauberland, 2003.'],
+  ['Wer gründete Studio Ghibli mit?',['Hayao Miyazaki','Akira Toriyama','Eiichiro Oda'],0,'Hayao Miyazaki, zusammen mit Isao Takahata und dem Produzenten Toshio Suzuki.']]},
+{k:'gitarre',n:'Gitarre',i:'Gitarre spielen',re:/gitarre/,
+ t:[['Drei Akkorde, hunderte Lieder','Warum der Anfang leichter ist, als du denkst.','Mit nur drei Akkorden, zum Beispiel G, C und D, kannst du schon unzählige Lieder begleiten, von Volksliedern bis zu Pop und Punk. Viele Hits bestehen aus wenigen Akkorden, die sich wiederholen. Schwierig ist am Anfang vor allem der schnelle Wechsel. Den lernst du am besten in kleinen, täglichen Einheiten von zehn Minuten.','Akkord'],
+  ['Die Hornhaut kommt von allein','Warum die Fingerkuppen am Anfang wehtun.','In den ersten Wochen tun die Fingerspitzen beim Gitarrespielen weh, weil die Saiten auf die weiche Haut drücken. Mit regelmäßigem Üben bildet sich dort eine dünne Hornhaut, und der Schmerz verschwindet. Kurz und oft üben hilft mehr als selten und lange. Wer eine Woche Pause macht, merkt, wie die Haut wieder weicher wird.','Gitarre']],
+ v:[['Die ersten drei Akkorde','G, C und D zum Mitspielen.','Gitarre lernen G C D Akkorde Anfänger']],
+ q:[['Wie heißen die Saiten in Standardstimmung, von tief nach hoch?',['E A D G H E','A D G C E A','C G D A E H'],0,'E, A, D, G, H, E. Eine Merkhilfe: „Ein Anfänger der Gitarre hat Eifer“.'],
+  ['Wie viele Saiten hat eine normale Gitarre?',['4','6','8'],1,'Sechs. Ein E-Bass hat meistens vier.'],
+  ['Was hilft am meisten gegen schmerzende Fingerkuppen?',['Pause machen, bis es weg ist','Kurz und regelmäßig üben','Handschuhe tragen'],1,'Regelmäßiges kurzes Üben bildet Hornhaut.']]},
+{k:'hund',n:'Hunde',i:'Zeit mit dem Hund',re:/hund/,
+ t:[['Die Welt durch eine Hundenase','Riechen in einer anderen Liga.','Je nach Rasse haben Hunde bis zu etwa 300 Millionen Riechzellen, Menschen nur etwa fünf bis sechs Millionen. Ein großer Teil ihres Gehirns ist mit Gerüchen beschäftigt. Ein Spaziergang, bei dem dein Hund überall schnüffeln darf, ist für ihn deshalb wie Zeitunglesen und Rätsellösen zugleich.','Geruchssinn des Hundes'],
+  ['Gähnen ist ansteckend, auch für Hunde','Ein Zeichen von Verbundenheit?','In Versuchen haben Hunde öfter gegähnt, wenn ihr eigener Mensch gähnte, als bei Fremden. Forschende vermuten, dass das mit der engen Bindung zwischen Hund und Mensch zusammenhängt. Ganz geklärt ist es noch nicht, aber probier es ruhig mal aus.','Gähnen']],
+ v:[['Schnüffelspiele für Hunde','Beschäftigung für drinnen, wenn es regnet.','Nasenarbeit Hund Spiele zu Hause']],
+ q:[['Ungefähr wie viele Riechzellen haben manche Hunde?',['6 Millionen','30 Millionen','300 Millionen'],2,'Bis zu etwa 300 Millionen, Menschen nur etwa 5 bis 6 Millionen.'],
+  ['Worüber schwitzen Hunde vor allem?',['Über die Zunge','Über die Pfoten','Über das Fell'],1,'Über die Pfoten. Abkühlen tun sie sich vor allem durch Hecheln.'],
+  ['Bei wem gähnen Hunde in Versuchen öfter mit?',['Bei Fremden','Bei ihrem eigenen Menschen','Bei anderen Hunden'],1,'Bei ihrem eigenen Menschen.']]},
+{k:'katze',n:'Katzen',i:'Zeit mit der Katze',re:/katze/,
+ t:[['Warum Katzen schnurren','Ein Geräusch mit Geheimnissen.','Katzen schnurren, wenn sie sich wohlfühlen, aber auch, wenn sie Schmerzen haben oder gestresst sind. Das Schnurren liegt meist zwischen etwa 25 und 150 Hertz. Forschende vermuten, dass diese Schwingungen beruhigen und vielleicht sogar beim Heilen helfen. Wie genau Katzen schnurren, wurde erst 2023 genauer entschlüsselt: Polster in den Stimmlippen spielen dabei eine Rolle.','Schnurren'],
+  ['Weltmeister im Schlafen','Warum Katzen so viel dösen.','Katzen schlafen oft 12 bis 16 Stunden am Tag. Als Jäger sparen sie Energie für kurze, schnelle Momente. Am aktivsten sind sie meist in der Dämmerung, also früh morgens und abends. Das erklärt, warum viele Katzen ausgerechnet um fünf Uhr morgens Hunger haben.','Hauskatze']],
+ v:[['Katzensprache verstehen','Was Schwanz, Ohren und Blinzeln bedeuten.','Katzensprache verstehen Körpersprache']],
+ q:[['Wie viele Stunden schlafen Katzen oft am Tag?',['6 bis 8','12 bis 16','20 bis 22'],1,'12 bis 16 Stunden, um Energie für die Jagd zu sparen.'],
+  ['Wann sind Katzen am aktivsten?',['Mittags','In der Dämmerung','Um Mitternacht'],1,'In der Dämmerung, morgens und abends.'],
+  ['Schnurren Katzen nur, wenn sie glücklich sind?',['Ja','Nein, auch bei Stress oder Schmerzen','Nur wenn sie Hunger haben'],1,'Auch bei Stress oder Schmerzen. Vermutlich beruhigt es sie.']]}
+];
+PACKS.forEach(p=>{DT[p.k]=p.n;let n=0;
+ (p.t||[]).forEach(([t,s,b,q])=>DX.push({id:'p'+p.k+(n++),k:'text',tag:p.k,t,s,b,q}));
+ (p.v||[]).forEach(([t,s,q])=>DX.push({id:'p'+p.k+(n++),k:'video',tag:p.k,t,s,b:'',q}));
+ (p.b||[]).forEach(([t,a,s])=>DX.push({id:'p'+p.k+(n++),k:'buch',tag:p.k,t,a,s}));
+ if(p.kw)HOB.push([p.kw,p.i,p.act])});
+ACT['Anime & Manga']=PACKS.find(p=>p.k==='anime').act;
 const DM=Object.fromEntries(DX.map(d=>[d.id,d]));
 const TAGMAP=[[/fußball|fussball|kicken/,'fussball'],[/zocken|gaming|videospiel/,'gaming'],[/techno|festival/,'techno'],[/musik|gitarre|klavier|singen|schlagzeug|ukulele|geige/,'musik'],[/sport|fußball|basketball|tennis|laufen|radfahr|schwimm|skaten|tanzen|klettern|kampfsport|volleyball|handball|yoga/,'sport'],[/zeichn|malen|fotograf|basteln|handarbeit|theater/,'kunst'],[/kochen|backen/,'kochen'],[/hund|katze|reiten/,'tiere'],[/natur|garten|wandern|spazier|angeln/,'natur'],[/program|zocken/,'technik'],[/lesen|schreiben/,'roman'],[/lesen|schreiben|gedicht|literatur/,'lit'],[/sprachen/,'lernen'],[/meditier/,'psych']];
+PACKS.forEach(p=>TAGMAP.unshift([p.re,p.k]));
 const myTags=()=>{const s=new Set();topI().forEach(n=>{const l=n.toLowerCase();TAGMAP.forEach(([r,t])=>{if(r.test(l))s.add(t)})});return s};
 const DK='innehalten.disc.v1';let DS={};try{DS=JSON.parse(localStorage.getItem(DK)||'{}')||{}}catch(e){}
 const saveD=()=>{try{localStorage.setItem(DK,JSON.stringify(DS))}catch(e){}};
 const MAXD=8;let dFilter='today',dFrom=false;
 function seeded(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%1e6)/1e6}}
-const STOP=new Set('nicht einfach gerade wieder immer heute schon eigentlich irgendwie wirklich vielleicht morgen aber diese dieser dieses einen einem einer eines keine keinen meine meiner meinem meinen deine deinen haben hatte hätte werden würde sollte könnte gestern etwas nichts alles viele vieles mehr sehr sind waren macht machen gemacht gehen kommt kommen sagen sagte leute über unter zwischen nach wenn dass denn oder auch sich selbst damit jetzt lange total bisschen manchmal dabei ohne gegen trotzdem obwohl während deshalb darüber irgendwas jemand jemandem andere anderen anderes wollte wollen möchte müssen musste können konnte darf durfte wurde worden einmal zweimal immer niemand überall gerne lieber ziemlich schön schlecht richtig echt wieso warum weshalb welche welcher welches eigene eigenen handy scrollen scrolle instagram tiktok youtube reddit stunden minuten abend abends morgens mittag nacht woche wochen gesehen sehen gehört hören gesagt finden gefunden denken gedacht wissen gewusst glaube glauben fühle fühlen gefühlt spielen gespielt schauen geschaut angeschaut gelesen schreiben geschrieben langweilig gestresst traurig einsam unruhig erstmal endlich bevor nachdem außerdem ungefähr wichtig wenig weniger natürlich sowieso wahrscheinlich wenigstens zumindest einfach weiß'.split(' '));
+const STOP=new Set('nicht einfach gerade wieder immer heute schon eigentlich irgendwie wirklich vielleicht morgen aber diese dieser dieses einen einem einer eines keine keinen meine meiner meinem meinen deine deinen haben hatte hätte werden würde sollte könnte gestern etwas nichts alles viele vieles mehr sehr sind waren macht machen gemacht gehen kommt kommen sagen sagte leute über unter zwischen nach wenn dass denn oder auch sich selbst damit jetzt lange total bisschen manchmal dabei ohne gegen trotzdem obwohl während deshalb darüber irgendwas jemand jemandem andere anderen anderes wollte wollen möchte müssen musste können konnte darf durfte wurde worden einmal zweimal immer niemand überall gerne lieber ziemlich schön schlecht richtig echt wieso warum weshalb welche welcher welches eigene eigenen handy scrollen scrolle instagram tiktok youtube reddit stunden minuten abend abends morgens mittag nacht woche wochen gesehen sehen gehört hören gesagt finden gefunden denken gedacht wissen gewusst glaube glauben fühle fühlen gefühlt spielen gespielt schauen geschaut angeschaut gelesen schreiben geschrieben langweilig gestresst traurig einsam unruhig erstmal endlich bevor nachdem außerdem ungefähr wichtig wenig weniger natürlich sowieso wahrscheinlich wenigstens zumindest einfach weiß danach dafür davon darauf daran später vorher nochmal wieder bisher sonst selten öfter dauernd ständig'.split(' '));
 const stem=w=>w.slice(0,6);
 const toks=t=>String(t||'').toLowerCase().match(/[a-zäöüß]{5,}/g)?.filter(w=>!STOP.has(w))||[];
 function jWords(){const now=Date.now(),m=new Map();entries.filter(e=>e.t>now-21*864e5).forEach(e=>{const age=(now-e.t)/864e5,w=age<3?1.5:1;new Set(toks([e.text,e.pa,e.grat,e.tom,e.sum].join(' '))).forEach(x=>{const k=stem(x),o=m.get(k);m.set(k,{w:(o?.w||0)+w,word:o?.word||x})})});return m}
@@ -1330,7 +1455,7 @@ function todayPicks(){const day=dk(Date.now());if(DS.day===day&&Array.isArray(DS
  const score=d=>{const [v,w]=itemScore(d,P);if(w)why[d.id]=w;return v+(read.has(d.id)?-6:0)+(recent.has(d.id)?-2:0)+rnd()*1.5};
  const ranked=[...DX].map(d=>[d,score(d)]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
  const first=[ranked.find(d=>d.k==='text'),ranked.find(d=>LK2.has(d.k)),ranked.find(d=>d.k==='video'),ranked.find(d=>d.k==='buch')],rest=ranked.filter(d=>!first.includes(d));
- const keep=DS.day===day?(DS.ids||[]).slice(0,DS.n||4).filter(i=>read.has(i)):[];const ids=[...new Set([...keep,...[...first,...rest].filter(Boolean).map(d=>d.id)])].slice(0,MAXD);DS={day,ids,why,n:Math.max(4,DS.day===day?DS.n||4:4),prev:DS.day===day?DS.prev||[]:DS.ids||[],quiz:DS.quiz};saveD();return DS.ids}
+ const keep=DS.day===day?(DS.ids||[]).slice(0,DS.n||4).filter(i=>read.has(i)):[];const ids=[...new Set([...keep,...[...first,...rest].filter(Boolean).map(d=>d.id)])].slice(0,MAXD);DS={day,ids,why,n:Math.max(4,DS.day===day?DS.n||4:4),prev:DS.day===day?DS.prev||[]:DS.ids||[],quiz:DS.quiz,wsel:DS.wsel};saveD();return DS.ids}
 const ytUrl=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const wpUrl=q=>'https://de.wikipedia.org/w/index.php?search='+encodeURIComponent(q);
 function dCard(d){const read=(profile.read||[]).includes(d.id),saved=(profile.saved||[]).includes(d.id);
@@ -1384,17 +1509,21 @@ const WORLDS={fussball:{n:'Fußball',i:'Fußball',quiz:[
  ['Warum lohnt sich Gehörschutz mit Filter?',['Er dämpft gleichmäßig, die Musik bleibt klar','Er macht die Musik lauter','Er blockt nur den Bass'],0,'Filter-Gehörschutz senkt alle Töne etwa gleich stark. Die Musik klingt dadurch eher klarer, und deine Ohren halten länger durch.'],
  ['Wann fand die erste Love Parade in Berlin statt?',['1989','1999','2009'],0,'Die erste Love Parade war im Juli 1989, ein paar Monate vor dem Mauerfall, mit etwa 150 Leuten.']
 ]}};
+PACKS.forEach(p=>{WORLDS[p.k]={n:p.n,i:p.i,quiz:p.q}});
 const worldsOn=()=>{const t=myTags();return Object.keys(WORLDS).filter(k=>t.has(k))};
 function quizToday(k){const w=WORLDS[k],r=seeded(dk(Date.now())+k);return w.quiz[Math.floor(r()*w.quiz.length)]}
-function renderWorld(){const el=$('world');if(!el)return;const on=worldsOn();
- if(!on.length){el.innerHTML=`<div class="wadd"><span class="hint">Themenwelt dazunehmen:</span>${Object.entries(WORLDS).map(([k,w])=>`<button class="sec sm" type="button" data-wadd="${k}">+ ${esc(w.n)}</button>`).join('')}</div>`;return}
- el.innerHTML=on.map(k=>{const w=WORLDS[k],[q,o,c,ex]=quizToday(k),qs=DS.quiz?.[k],ans=qs&&qs.day===dk(Date.now())?qs.a:null;
-  const ev=profile.ev;
-  return`<div class="world"><span class="dk">Deine Themenwelt</span><h3>${esc(w.n)}</h3>
+function worldHTML(k){const w=WORLDS[k],[q,o,c,ex]=quizToday(k),qs=DS.quiz?.[k],ans=qs&&qs.day===dk(Date.now())?qs.a:null,ev=profile.ev;
+ return`<div class="world"><span class="dk">Deine Themenwelt</span><h3>${esc(w.n)}</h3>
   <div class="quiz"><b>Quiz des Tages</b><p>${esc(q)}</p><div class="qopts">${o.map((t,i)=>`<button type="button" class="qo${ans===null?'':i===c?' ok':i===ans?' no':''}" data-q="${k}" data-a="${i}"${ans===null?'':' disabled'}>${esc(t)}</button>`).join('')}</div>${ans===null?'':`<p class="hint" role="status">${ans===c?'Richtig! ':'Knapp daneben. '}${esc(ex)}</p>`}</div>
-  ${w.tools?`<div class="row"><button class="pri" type="button" id="beatGo">Eigenen Beat bauen</button><button class="sec" type="button" id="evGo">${ev?'Festival-Countdown':'Festival-Countdown starten'}</button></div>`:''}</div>`}).join('')}
+  ${w.tools?`<div class="row"><button class="pri" type="button" id="beatGo">Eigenen Beat bauen</button><button class="sec" type="button" id="evGo">${ev?'Festival-Countdown':'Festival-Countdown starten'}</button></div>`:''}</div>`}
+function renderWorld(){const el=$('world');if(!el)return;const tw=profileScore().tw,on=worldsOn().sort((a,b)=>(tw[b]||0)-(tw[a]||0)),off=Object.keys(WORLDS).filter(k=>!on.includes(k)).sort((a,b)=>WORLDS[a].n.localeCompare(WORLDS[b].n,'de'));
+ let sel=DS.wsel&&on.includes(DS.wsel)?DS.wsel:on[0];
+ const add=off.length?`<select id="wAdd" aria-label="Themenwelt hinzufügen"><option value="">${on.length?'+ Weitere Themenwelt':'Wähl eine Themenwelt, die dich interessiert'}</option>${off.map(k=>`<option value="${k}">${esc(WORLDS[k].n)}</option>`).join('')}</select>`:'';
+ el.innerHTML=(sel?worldHTML(sel):'')+`<div class="wadd">${on.length>1?on.map(k=>`<button class="sec sm" type="button" data-wsel="${k}" aria-pressed="${k===sel}">${esc(WORLDS[k].n)}</button>`).join(''):''}${add}</div>`;
+ $('wAdd')?.addEventListener('change',async e=>{const k=e.target.value;if(!k)return;const w=WORLDS[k];profile.removed=profile.removed.filter(x=>x!==w.i.toLowerCase());addInterests([w.i],'selbst');await put(profile);DS.day='';DS.wsel=k;saveD();renderLikes();renderDisc();toast(`Themenwelt ${w.n} ist jetzt dabei.`)})}
 $('world').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.wadd){const w=WORLDS[b.dataset.wadd];profile.removed=profile.removed.filter(x=>x!==w.i.toLowerCase());addInterests([w.i],'selbst');await put(profile);DS.day='';renderLikes();renderDisc();toast(`Themenwelt ${w.n} ist jetzt dabei.`)}
+ else if(b.dataset.wsel){DS.wsel=b.dataset.wsel;saveD();renderWorld()}
  else if(b.dataset.q){const k=b.dataset.q;DS.quiz||={};DS.quiz[k]={day:dk(Date.now()),a:+b.dataset.a};saveD();renderWorld()}
  else if(b.id==='beatGo')openBeat();
  else if(b.id==='evGo')openEv()});
