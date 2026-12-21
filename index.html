@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Innehalten</title>
-<meta name="innehalten-version" content="2026-12-21.211500">
+<meta name="innehalten-version" content="2026-12-21.215000">
 <meta name="claude:search" content="Ein Gefühls-Check und Journal gegen Doomscrolling. Bevor man eine App öffnet, beantwortet man eine jedes Mal wechselnde Frage wie „Was wolltest du eigentlich?“, wählt, wie man sich fühlt, schreibt ein paar Sätze und bekommt einen Vorschlag, was man stattdessen tun kann. Wer trotzdem scrollen will, macht erst eine Atempause, die bei häufigem Durchklicken länger wird, und wählt dann ein Zeitlimit mit sanfter Erinnerung. Man markiert selbst, welche Apps guttun und welche Zeitfresser sind, sieht die geschätzte zurückgewonnene Zeit, bekommt einen Wochenrückblick und kann im Freunde-Modus ohne Druck sehen, ob Freunde ihr Tagesziel geschafft haben. Statt zu scrollen bietet ein Bereich „Entdecken“ jeden Tag eine kleine, begrenzte Auswahl aus kurzen Wissenstexten, Video-Tipps und Buchempfehlungen, passend zu den eigenen Interessen, zum Lesen, Merken und Vertiefen. Zu Interessen wie Techno und Festivals gibt es eigene Themenwelten mit Wissen, Video- und Buchtipps, einem Quiz des Tages, einem kleinen Beatmaker zum Selberbauen und einem Vorfreude-Countdown mit Packliste. Ein Abendmodus führt mit dunklen, warmen Farben durch ein kurzes Ritual: Tagesrückblick, Dankbarkeit, Gedanken ablegen und eine Atemübung. Die App merkt sich Hobbys und Interessen aus den Texten und gibt persönliche, motivierende Rückmeldungen. Ein Tagesziel, Serien über mehrere Tage und Erfolge zum Freischalten halten die Motivation hoch; Interessen und Erfolge liegen in einem Einstellungsmenü oben rechts. Schlichtes, augenschonendes Design in hellem Sand und Salbeigrün mit fröhlichen orangen Akzenten; Akzent-, Haupt- und Hintergrundfarbe lassen sich anpassen und ein eigenes Foto als Hintergrund wählen. In der Android-App öffnet sich Innehalten auf Wunsch automatisch, sobald man Instagram, TikTok oder YouTube startet, und gibt die App nur für die gewählte Zeit frei; wer heute schon eingetragen hat, sieht beim nächsten Mal nur eine Kurzkarte mit den eigenen Worten und dem Versuchszähler; eine Karte zeigt die echte Bildschirmzeit und wie oft man die Zeitfresser-Apps heute und in den letzten 7 Tagen geöffnet hat, mit achtsamem Vergleich; Updates kommen über GitHub. Ähnlich einer Achtsamkeits-, Schlaf- oder Stimmungstagebuch-App.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -261,6 +261,11 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 .share{display:grid;gap:4px;margin:0 0 14px}.share button{justify-self:start}
 .rdb.poem{font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.7}
 .why{font-weight:600;color:var(--hero)}
+.facts{margin:0;padding-left:18px;display:grid;gap:10px}
+.facts a{color:var(--hero)}
+.fact{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--chip);border:1px solid var(--line);font-size:14px;color:var(--soft)}
+.fact b{color:var(--ink)}
+.fact button{background:none;border:0;color:var(--hero);font:inherit;font-weight:600;padding:0 0 0 4px;text-decoration:underline}
 #world .wadd button[aria-pressed=true]{background:var(--tint);border-color:var(--hero)}
 #wAdd{width:auto;max-width:100%}
 .rdb{font-size:18px;line-height:1.65;margin:0}
@@ -415,6 +420,7 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 <section class="card" id="disc" aria-labelledby="h-disc">
 <h2 id="h-disc" tabindex="-1">Entdecken statt scrollen</h2>
 <p class="sub" id="dSub"></p>
+<p class="fact" id="fact" hidden></p>
 <div id="world"></div>
 <div class="chips" id="dfilt" role="radiogroup" aria-label="Was möchtest du sehen?">
 <input type="radio" name="df" id="df-today" value="today" checked><label for="df-today">Alles</label>
@@ -441,7 +447,7 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 <div class="scrim" id="scrim"></div>
 <aside class="sheet" role="dialog" aria-modal="true" aria-labelledby="h-menu">
 <div class="shead"><h2 id="h-menu">Einstellungen</h2><button class="icon" id="mclose" type="button" aria-label="Einstellungen schließen">×</button></div>
-<div class="mode" role="tablist" aria-label="Bereich"><button id="tbLikes" role="tab" type="button" aria-selected="true" aria-controls="likes">Interessen</button><button id="tbApps" role="tab" type="button" aria-selected="false" aria-controls="appsP">Apps</button><button id="tbFr" role="tab" type="button" aria-selected="false" aria-controls="friends">Freunde</button><button id="tbLook" role="tab" type="button" aria-selected="false" aria-controls="look">Aussehen</button><button id="tbBad" role="tab" type="button" aria-selected="false" aria-controls="bads">Erfolge</button></div>
+<div class="mode" role="tablist" aria-label="Bereich"><button id="tbLikes" role="tab" type="button" aria-selected="true" aria-controls="likes">Interessen</button><button id="tbApps" role="tab" type="button" aria-selected="false" aria-controls="appsP">Apps</button><button id="tbFr" role="tab" type="button" aria-selected="false" aria-controls="friends">Freunde</button><button id="tbLook" role="tab" type="button" aria-selected="false" aria-controls="look">Aussehen</button><button id="tbBad" role="tab" type="button" aria-selected="false" aria-controls="bads">Erfolge</button><button id="tbAbout" role="tab" type="button" aria-selected="false" aria-controls="about">Über</button></div>
 <section class="card" id="likes" role="tabpanel" aria-labelledby="tbLikes">
 <h3 style="margin-top:0">Was dir guttut</h3>
 <p class="sub">Die App merkt sich Hobbys und Interessen aus deinen Einträgen und schlägt sie dir statt Scrollen vor. Du kannst alles ändern oder löschen.</p>
@@ -473,6 +479,17 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 <section class="card" id="bads" role="tabpanel" aria-labelledby="tbBad" hidden>
 <h3 id="bHead" style="margin-top:0">Erfolge</h3>
 <div class="badges" id="badges"></div>
+</section>
+<section class="card" id="about" role="tabpanel" aria-labelledby="tbAbout" hidden>
+<h3 style="margin-top:0">Warum es Innehalten gibt</h3>
+<p>Feeds sind dafür gebaut, deine Aufmerksamkeit möglichst lange festzuhalten. Innehalten will sie dir zurückgeben.</p>
+<p>Die App hilft dir, kurz anzuhalten, bevor du scrollst, zu merken, wie es dir gerade geht, und dich dann für das zu entscheiden, was dir wirklich wichtig ist: Menschen, die du magst, deine Familie, deine Hobbys und alles, was dich persönlich weiterbringt.</p>
+<p>Sie verbietet nichts. Sie erinnert dich nur daran, dass du die Wahl hast.</p>
+<h3>Warum das wichtig ist</h3>
+<ul class="facts" id="factList"></ul>
+<label class="tog"><input type="checkbox" id="factOn" checked>Ab und zu einen kurzen Hinweis wie diese in „Entdecken“ zeigen</label>
+<h3>Gut zu wissen</h3>
+<ul class="facts"><li>Deine Einträge, Interessen und Fotos bleiben auf deinem Gerät. Es gibt kein Konto und keine Werbung.</li><li>Innehalten ist ein Prototyp und ersetzt keine Therapie. Wenn es dir länger schlecht geht, sprich mit jemandem, dem du vertraust, oder ruf die Telefonseelsorge an: 0800 111 0 111, kostenlos und rund um die Uhr.</li></ul>
 </section>
 <section class="card" id="look" role="tabpanel" aria-labelledby="tbLook" hidden>
 <h3>Akzentfarbe</h3>
@@ -1462,7 +1479,7 @@ function dCard(d){const read=(profile.read||[]).includes(d.id),saved=(profile.sa
  const kind=d.k==='text'?'Wissen · 1 Minute':d.k==='gedicht'?'Gedicht · 1 Minute':d.k==='story'?`Kurzgeschichte · ${rMin(d)} Minuten`:d.k==='klassik'?'Klassiker · erste Zeilen':d.k==='video'?'Video · öffnet YouTube':'Buch';
  const act=RK.has(d.k)?`<button class="pri" type="button" data-open="${d.id}">${read?'Nochmal lesen':'Lesen'}</button>`:d.k==='video'?`<a class="pri btn" href="${ytUrl(d.q)}" target="_blank" rel="noopener" data-vid="${d.id}">Video suchen</a>`:`<button class="pri" type="button" data-open="${d.id}">${read?'Gelesen ✓ · Ansehen':'Ansehen'}</button>`;
  return`<article class="dc${read?' done':''}"><span class="dk">${kind}</span><h3>${esc(d.t)}</h3>${d.a?`<p class="dau">${esc(d.a)}</p>`:''}<p>${esc(d.s)}</p><span class="hint">${DS.why?.[d.id]&&!read?`<b class="why">${esc(DS.why[d.id])}</b> · `:''}${esc(DT[d.tag]||'')}${read&&d.k!=='buch'?' · schon entdeckt':''}</span>${d.k==='video'?'<span class="hint">Tipp: nur dieses eine Video, dann zurückkommen.</span>':''}<div class="row">${act}<button class="sec save" type="button" data-save="${d.id}" aria-pressed="${saved}">${saved?'Gemerkt':'Merken'}</button></div></article>`}
-function renderDisc(){const ids=todayPicks();renderWorld();
+function renderDisc(){const ids=todayPicks();renderWorld();renderFact();
  const sh=dFilter==='saved'?(profile.saved||[]).map(i=>DM[i]).filter(Boolean):ids.slice(0,DS.n||4).map(i=>DM[i]).filter(d=>dFilter==='today'||(dFilter==='text'?RK.has(d.k):d.k===dFilter));
  $('dlist').innerHTML=sh.length?sh.map(dCard).join(''):`<p class="hint">${dFilter==='saved'?'Noch nichts gemerkt. Tippe bei etwas Spannendem auf „Merken“.':'Heute ist hier nichts dabei. Schau bei „Alles“.'}</p>`;
  const more=dFilter!=='saved'&&(DS.n||4)<MAXD;$('dmore').hidden=!more;
@@ -1573,15 +1590,32 @@ $('evDel').addEventListener('click',()=>{profile.ev=null;put(profile);renderEv()
 $('evB').addEventListener('click',openEv);$('evClose').addEventListener('click',closeEv);$('evScrim').addEventListener('click',closeEv);
 $('discGo').addEventListener('click',async()=>{if(cur){cur.alt='Etwas Neues entdecken statt scrollen';finish.stay=true;await finish('statt')}dFilter='today';const f=$('df-today');if(f)f.checked=true;renderDisc();$('disc').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});$('h-disc').focus()});
 
+
+/* Fakten: warum Innehalten wichtig ist */
+const FACTS=[
+ ['Lesen bei Jugendlichen','Nur noch etwa ein Drittel der 12- bis 13-Jährigen liest in der Freizeit regelmäßig ein Buch. Ein Jahr vorher war es noch fast die Hälfte.','JIM-Studie 2026','https://www.dbb.de/artikel/jim-studie-2026-vertieftes-lesen-mit-fachlicher-tiefe-soll-gefoerdert-werden.html'],
+ ['PISA 2025','Deutsche 15-Jährige erreichten beim Lesen 465 Punkte, weniger als 2022 mit 480 Punkten. Etwa ein Drittel fehlen grundlegende Lese- und Mathekenntnisse.','PISA 2025, TU München','https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/pisa-ergebnisse-auf-neuem-tiefstand'],
+ ['Sehr gute Leser','Nur noch 7 % der 15-Jährigen lesen auf Spitzenniveau. 2015 waren es noch 12 %.','PISA 2025, TU München','https://www.tum.de/aktuelles/alle-meldungen/pressemitteilungen/details/pisa-ergebnisse-auf-neuem-tiefstand'],
+ ['Grundschule','Ein Viertel der Viertklässler (25,4 %) erreicht beim Lesen nicht den Mindeststandard. 2016 waren es 19 %, 2001 waren es 17 %.','IGLU 2021, Bundesbildungsministerium','https://www.bmftr.bund.de/SharedDocs/Pressemitteilungen/DE/2023/05/160523-IGLU21.html']
+];
+const HOPE='Die gute Nachricht: Lesen ist wie ein Muskel. Schon ein paar Seiten am Tag machen einen Unterschied, und genau dafür gibt es „Entdecken“.';
+$('factList').innerHTML=FACTS.map(([h,t,src,u])=>`<li><b>${esc(h)}:</b> ${esc(t)} <a href="${u}" target="_blank" rel="noopener">Quelle: ${esc(src)}</a></li>`).join('')+`<li>${esc(HOPE)}</li>`;
+const FK='innehalten.fact.v1';
+function renderFact(){const el=$('fact');const on=profile.facts!==false;$('factOn').checked=on;let o={};try{o=JSON.parse(localStorage.getItem(FK)||'{}')||{}}catch(e){}
+ const day=dk(Date.now());if(!on||o.hid===day){el.hidden=true;return}
+ const n=Math.floor(new Date(day).getTime()/864e5);if(n%2){el.hidden=true;return}
+ const [h,t]=FACTS[(n/2|0)%FACTS.length];el.hidden=false;el.innerHTML=`<b>Gut zu wissen:</b> ${esc(t)} <button type="button" data-fx="more">Warum Innehalten?</button><button type="button" data-fx="hide">Ausblenden</button>`}
+$('fact').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;if(b.dataset.fx==='more')openMenu('about');else{try{localStorage.setItem(FK,JSON.stringify({hid:dk(Date.now())}))}catch(x){}renderFact()}});
+$('factOn').addEventListener('change',e=>{profile.facts=e.target.checked;put(profile);renderFact()});
 /* Einstellungsmenü */
 let lastFocus=null;
-function tab(which){[['likes','tbLikes','likes'],['apps','tbApps','appsP'],['fr','tbFr','friends'],['bad','tbBad','bads'],['look','tbLook','look']].forEach(([k,t,p])=>{$(t).setAttribute('aria-selected',k===which);$(p).hidden=k!==which;if(k===which){const m=$(t).parentElement;m.scrollLeft=Math.max(0,$(t).offsetLeft-m.offsetLeft-40)}})}
+function tab(which){[['likes','tbLikes','likes'],['apps','tbApps','appsP'],['fr','tbFr','friends'],['bad','tbBad','bads'],['look','tbLook','look'],['about','tbAbout','about']].forEach(([k,t,p])=>{$(t).setAttribute('aria-selected',k===which);$(p).hidden=k!==which;if(k===which){const m=$(t).parentElement;m.scrollLeft=Math.max(0,$(t).offsetLeft-m.offsetLeft-40)}})}
 function openMenu(which){lastFocus=document.activeElement;tab(which);$('menu').hidden=false;$('gear').setAttribute('aria-expanded','true');document.body.style.overflow='hidden';$('mclose').focus()}
 function closeMenu(){if($('menu').hidden)return;$('menu').hidden=true;$('gear').setAttribute('aria-expanded','false');document.body.style.overflow='';fresh=[];renderProgress();lastFocus?.focus?.()}
 $('gear').addEventListener('click',()=>openMenu('likes'));
 $('nextB').addEventListener('click',()=>openMenu('bad'));
 $('mclose').addEventListener('click',closeMenu);$('scrim').addEventListener('click',closeMenu);
-$('tbLikes').addEventListener('click',()=>tab('likes'));$('tbBad').addEventListener('click',()=>tab('bad'));$('tbLook').addEventListener('click',()=>tab('look'));
+$('tbLikes').addEventListener('click',()=>tab('likes'));$('tbBad').addEventListener('click',()=>tab('bad'));$('tbLook').addEventListener('click',()=>tab('look'));$('tbAbout').addEventListener('click',()=>tab('about'));
 $('tbApps').addEventListener('click',()=>tab('apps'));$('tbFr').addEventListener('click',()=>tab('fr'));
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('pop').hidden)closePop();else if(!$('rd').hidden)closeRd();else if(!$('bm').hidden)closeBeat();else if(!$('evd').hidden)closeEv();else if(!$('rev').hidden)closeRev(false);else closeMenu()}});
 sessTick();
