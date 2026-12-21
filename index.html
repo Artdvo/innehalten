@@ -261,6 +261,7 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 .share{display:grid;gap:4px;margin:0 0 14px}.share button{justify-self:start}
 .rdb.poem{font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.7}
 .why{font-weight:600;color:var(--hero)}
+.don{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--tint);display:grid;gap:8px;justify-items:start;margin-top:8px}.don h3{margin:0}.don p{margin:0}
 .facts{margin:0;padding-left:18px;display:grid;gap:10px}
 .facts a,#pop a,#about a{color:var(--hero)}
 .fact{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--chip);border:1px solid var(--line);font-size:14px;color:var(--soft)}
@@ -488,6 +489,7 @@ a.btn:focus-visible{outline:2px solid var(--hero);outline-offset:2px}
 <h3>Warum das wichtig ist</h3>
 <ul class="facts" id="factList"></ul>
 <label class="tog"><input type="checkbox" id="factOn" checked>Ab und zu einen kurzen Hinweis wie diese in „Entdecken“ zeigen</label>
+<div id="donate" class="don" hidden><h3>Gefällt dir Innehalten?</h3><p>Innehalten ist kostenlos, ohne Werbung und ohne Abo. Wenn dir die App hilft, freue ich mich über einen Kaffee.</p><a class="pri btn" id="donGo" href="#" target="_blank" rel="noopener">☕ Einen Kaffee spendieren</a><p class="hint">Freiwillig. Die App bleibt für alle gleich, ob du spendest oder nicht.</p></div>
 <h3>Gut zu wissen</h3>
 <p><a href="https://artdvo.github.io/innehalten/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung lesen</a></p>
 <ul class="facts"><li>Deine Einträge, Interessen und Fotos bleiben auf deinem Gerät. Es gibt kein Konto und keine Werbung.</li><li>Innehalten ist ein Prototyp und ersetzt keine Therapie. Wenn es dir länger schlecht geht, sprich mit jemandem, dem du vertraust, oder ruf die Telefonseelsorge an: 0800 111 0 111, kostenlos und rund um die Uhr.</li></ul>
@@ -1618,6 +1620,8 @@ const FACTS=[
 ];
 const HOPE='Die gute Nachricht: Lesen ist wie ein Muskel. Schon ein paar Seiten am Tag machen einen Unterschied, und genau dafür gibt es „Entdecken“.';
 $('factList').innerHTML=FACTS.map(([h,t,src,u])=>`<li><b>${esc(h)}:</b> ${esc(t)} <a href="${u}" target="_blank" rel="noopener">Quelle: ${esc(src)}</a></li>`).join('')+`<li>${esc(HOPE)}</li>`;
+const DONATE_URL='';const playBuild=/InnehaltenPlay/.test(navigator.userAgent);
+if(DONATE_URL&&!playBuild){$('donate').hidden=false;$('donGo').href=DONATE_URL}
 const FK='innehalten.fact.v1';
 function renderFact(){const el=$('fact');const on=profile.facts!==false;$('factOn').checked=on;let o={};try{o=JSON.parse(localStorage.getItem(FK)||'{}')||{}}catch(e){}
  const day=dk(Date.now());if(!on||o.hid===day){el.hidden=true;return}
